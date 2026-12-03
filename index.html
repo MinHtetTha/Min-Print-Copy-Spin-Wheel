@@ -3,26 +3,27 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Min print&copy - Game & Win Hub</title>
+    <title>Min print&copy - Spin & Win Studio</title>
     <meta name="theme-color" content="#FF8C00">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
-    <meta name="apple-mobile-web-app-title" content="Min Game">
+    <meta name="apple-mobile-web-app-title" content="Min Spin">
     <link rel="apple-touch-icon" href="442.png">
     <link rel="manifest" href="manifest.json">
     <style>
         :root {
             --primary: #FF8C00;
             --primary-dark: #ea580c;
+            --primary-glow: rgba(255, 140, 0, 0.24);
             --primary-soft: #fff7ed;
             --primary-border: #fed7aa;
-            --dark: #1e293b;
-            --surface: #ffffff;
-            --bg: #fdf8f3;
+            --dark: #0f172a;
+            --surface: rgba(255, 255, 255, 0.94);
+            --bg: #fdf7f0;
             --text: #1e293b;
             --muted: #64748b;
-            --border: #e2e8f0;
+            --border: rgba(226, 232, 240, 0.9);
             --success: #059669;
         }
 
@@ -34,7 +35,10 @@
         }
 
         body {
-            background: var(--bg);
+            background:
+                radial-gradient(circle at 12% 8%, rgba(255, 140, 0, 0.14), transparent 36%),
+                radial-gradient(circle at 88% 18%, rgba(234, 88, 12, 0.11), transparent 38%),
+                var(--bg);
             color: var(--text);
             min-height: 100vh;
             display: flex;
@@ -42,15 +46,18 @@
         }
 
         header {
-            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            background: linear-gradient(120deg, #ff9a1f 0%, var(--primary) 48%, var(--primary-dark) 100%);
             color: #fff;
-            padding: 14px 22px;
+            padding: 15px 24px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 12px;
+            gap: 14px;
             flex-wrap: wrap;
-            box-shadow: 0 4px 16px rgba(234, 88, 12, 0.22);
+            box-shadow: 0 8px 24px rgba(234, 88, 12, 0.22);
+            position: sticky;
+            top: 0;
+            z-index: 50;
         }
 
         .brand {
@@ -60,23 +67,26 @@
         }
 
         .brand-logo {
-            width: 40px;
-            height: 40px;
-            border-radius: 12px;
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
             object-fit: cover;
-            background: rgba(255,255,255,0.2);
-            border: 2px solid rgba(255,255,255,0.75);
+            background: rgba(255, 255, 255, 0.22);
+            border: 2px solid rgba(255, 255, 255, 0.85);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
         }
 
         .brand h1 {
-            font-size: 1.2rem;
+            font-size: 1.22rem;
             font-weight: 800;
+            letter-spacing: 0.2px;
         }
 
         .brand small {
             display: block;
-            font-size: 0.75rem;
-            opacity: 0.92;
+            font-size: 0.76rem;
+            opacity: 0.94;
+            font-weight: 500;
         }
 
         .header-actions {
@@ -86,23 +96,46 @@
             flex-wrap: wrap;
         }
 
-        .nav-btn {
-            background: rgba(255,255,255,0.18);
+        .bgm-pill {
+            background: rgba(15, 23, 42, 0.22);
+            border: 1px solid rgba(255, 255, 255, 0.35);
             color: #fff;
-            border: 1px solid rgba(255,255,255,0.35);
+            padding: 7px 12px;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: background 0.18s;
+        }
+
+        .bgm-pill:hover {
+            background: rgba(15, 23, 42, 0.35);
+        }
+
+        .nav-btn {
+            background: rgba(255, 255, 255, 0.18);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.36);
             padding: 8px 15px;
-            border-radius: 10px;
+            border-radius: 11px;
             cursor: pointer;
             font-size: 0.88rem;
             font-weight: 700;
             transition: all 0.18s;
         }
 
-        .nav-btn:hover { background: rgba(255,255,255,0.28); }
+        .nav-btn:hover {
+            background: rgba(255, 255, 255, 0.28);
+        }
+
         .nav-btn.active {
             background: #fff;
             color: var(--primary-dark);
             border-color: #fff;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
         }
 
         .install-btn {
@@ -110,7 +143,7 @@
             color: #fff;
             border: none;
             padding: 8px 14px;
-            border-radius: 10px;
+            border-radius: 11px;
             font-size: 0.84rem;
             font-weight: 700;
             cursor: pointer;
@@ -120,155 +153,131 @@
         .main-container {
             max-width: 1180px;
             width: 100%;
-            margin: 20px auto;
-            padding: 0 16px 40px;
+            margin: 22px auto;
+            padding: 0 18px 44px;
         }
 
         .stats-strip {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 14px;
-            margin-bottom: 18px;
+            gap: 16px;
+            margin-bottom: 22px;
         }
 
         .stat-box {
             background: var(--surface);
             border: 1px solid var(--border);
-            border-left: 4px solid var(--primary);
-            border-radius: 14px;
-            padding: 14px 16px;
+            border-top: 4px solid var(--primary);
+            border-radius: 16px;
+            padding: 15px 18px;
+            box-shadow: 0 8px 20px rgba(15, 23, 42, 0.04);
         }
 
         .stat-box span {
             font-size: 0.78rem;
             color: var(--muted);
-            font-weight: 600;
+            font-weight: 700;
             display: block;
         }
 
         .stat-box strong {
-            font-size: 1.35rem;
+            font-size: 1.45rem;
             color: var(--dark);
             font-weight: 800;
-            margin-top: 2px;
+            margin-top: 4px;
             display: block;
         }
 
-        .game-switcher {
-            display: flex;
-            gap: 10px;
-            margin-bottom: 18px;
-            flex-wrap: wrap;
-        }
-
-        .game-mode-btn {
-            flex: 1;
-            min-width: 180px;
-            background: var(--surface);
-            border: 1.5px solid var(--border);
-            color: var(--dark);
-            padding: 12px 14px;
-            border-radius: 14px;
-            cursor: pointer;
-            font-weight: 800;
-            font-size: 0.9rem;
-            text-align: center;
-            transition: all 0.18s;
-        }
-
-        .game-mode-btn small {
-            display: block;
-            font-size: 0.74rem;
-            font-weight: 600;
-            color: var(--muted);
-            margin-top: 2px;
-        }
-
-        .game-mode-btn.active {
-            background: var(--primary-soft);
-            border-color: var(--primary-dark);
-            color: var(--primary-dark);
-            box-shadow: 0 4px 12px rgba(234, 88, 12, 0.14);
-        }
-
-        .game-mode-btn.active small {
-            color: var(--primary-dark);
-        }
-
-        .play-grid {
+        .spin-grid {
             display: grid;
-            grid-template-columns: 1.12fr 0.88fr;
-            gap: 22px;
+            grid-template-columns: 1.08fr 0.92fr;
+            gap: 24px;
             align-items: start;
         }
 
         .settings-grid {
             display: grid;
             grid-template-columns: 1fr 1.15fr;
-            gap: 22px;
+            gap: 24px;
             align-items: start;
         }
 
         .card {
             background: var(--surface);
+            backdrop-filter: blur(8px);
             border: 1px solid var(--border);
-            border-radius: 18px;
-            padding: 20px;
-            box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);
+            border-radius: 22px;
+            padding: 22px;
+            box-shadow: 0 12px 28px rgba(15, 23, 42, 0.05);
         }
 
-        /* 1. Wheel */
-        .stage-center {
+        .wheel-stage {
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            padding: 8px 0;
+            padding: 14px 0 8px;
+            position: relative;
+        }
+
+        .wheel-badge {
+            background: var(--primary-soft);
+            color: var(--primary-dark);
+            border: 1px solid var(--primary-border);
+            font-size: 0.78rem;
+            font-weight: 800;
+            padding: 5px 12px;
+            border-radius: 999px;
+            margin-bottom: 12px;
         }
 
         .pointer {
             width: 0;
             height: 0;
-            border-left: 17px solid transparent;
-            border-right: 17px solid transparent;
-            border-top: 32px solid var(--primary-dark);
-            filter: drop-shadow(0 3px 5px rgba(234, 88, 12, 0.35));
-            margin-bottom: -11px;
+            border-left: 18px solid transparent;
+            border-right: 18px solid transparent;
+            border-top: 34px solid var(--primary-dark);
+            filter: drop-shadow(0 4px 8px rgba(234, 88, 12, 0.35));
+            margin-bottom: -12px;
             z-index: 5;
         }
 
         .wheel-wrap {
             position: relative;
-            width: 330px;
+            width: 346px;
             max-width: 100%;
-            height: 330px;
+            height: 346px;
             display: flex;
             align-items: center;
             justify-content: center;
+            border-radius: 50%;
+            padding: 6px;
+            background: linear-gradient(145deg, #fff7ed, #ffedd5);
+            box-shadow: 0 16px 36px var(--primary-glow);
         }
 
         canvas#wheelCanvas {
             width: 100%;
             height: 100%;
             border-radius: 50%;
-            box-shadow: 0 12px 28px rgba(234, 88, 12, 0.16);
             border: 6px solid var(--primary);
         }
 
         .wheel-center-logo {
             position: absolute;
-            width: 56px;
-            height: 56px;
+            width: 62px;
+            height: 62px;
             border-radius: 50%;
             background: #fff;
-            border: 3px solid var(--primary-dark);
+            border: 3.5px solid var(--primary-dark);
             display: flex;
             align-items: center;
             justify-content: center;
             overflow: hidden;
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.18);
             pointer-events: none;
             font-weight: 800;
-            font-size: 0.72rem;
+            font-size: 0.74rem;
             color: var(--primary-dark);
         }
 
@@ -278,135 +287,48 @@
             object-fit: cover;
         }
 
-        /* 2. Mystery Boxes */
-        .box-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 12px;
-            width: 100%;
-            margin-top: 8px;
-        }
-
-        .mystery-box {
-            background: linear-gradient(145deg, #fff7ed 0%, #ffedd5 100%);
-            border: 2px solid var(--primary);
-            border-radius: 16px;
-            padding: 18px 10px;
-            text-align: center;
-            cursor: pointer;
-            transition: transform 0.16s, box-shadow 0.16s;
-            min-height: 112px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-        }
-
-        .mystery-box:hover:not(.opened):not(.disabled-box) {
-            transform: translateY(-4px);
-            box-shadow: 0 8px 18px rgba(234, 88, 12, 0.2);
-        }
-
-        .mystery-box.opened {
-            background: var(--primary-dark);
-            color: #fff;
-            border-color: var(--primary-dark);
-            transform: scale(1.02);
-        }
-
-        .mystery-box.peeked {
-            background: #f8fafc;
-            border-color: #cbd5e1;
-            color: var(--muted);
-            opacity: 0.85;
-        }
-
-        .box-icon {
-            font-size: 1.6rem;
-            font-weight: 800;
-        }
-
-        .box-label {
-            font-size: 0.85rem;
-            font-weight: 800;
-        }
-
-        /* 3. Scratch Card */
-        .scratch-stage {
-            position: relative;
-            width: 320px;
-            max-width: 100%;
-            height: 185px;
-            border-radius: 18px;
-            overflow: hidden;
-            border: 3px solid var(--primary);
-            background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 10px 24px rgba(234, 88, 12, 0.14);
-        }
-
-        .scratch-underlay {
-            text-align: center;
-            padding: 14px;
-            z-index: 1;
-        }
-
-        .scratch-underlay small {
-            font-size: 0.78rem;
-            color: var(--muted);
-            font-weight: 700;
-        }
-
-        .scratch-underlay .scratch-prize {
-            font-size: 1.45rem;
-            font-weight: 900;
-            color: var(--primary-dark);
-            margin-top: 4px;
-        }
-
-        canvas#scratchCanvas {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 2;
-            touch-action: none;
-            cursor: crosshair;
-        }
-
-        .action-btn {
-            margin-top: 18px;
-            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+        .spin-btn {
+            margin-top: 22px;
+            background: linear-gradient(135deg, #ff9914 0%, var(--primary) 50%, var(--primary-dark) 100%);
             color: #fff;
             border: none;
-            padding: 13px 28px;
-            border-radius: 14px;
-            font-size: 1rem;
+            padding: 15px 34px;
+            border-radius: 15px;
+            font-size: 1.06rem;
             font-weight: 800;
             cursor: pointer;
             width: 100%;
-            max-width: 330px;
-            box-shadow: 0 6px 16px rgba(234, 88, 12, 0.25);
+            max-width: 346px;
+            box-shadow: 0 10px 22px rgba(234, 88, 12, 0.32);
+            transition: transform 0.14s, box-shadow 0.2s;
         }
 
-        .action-btn:disabled {
+        .spin-btn:hover:not(:disabled) {
+            transform: translateY(-1px);
+            box-shadow: 0 12px 26px rgba(234, 88, 12, 0.4);
+        }
+
+        .spin-btn:active:not(:disabled) {
+            transform: scale(0.98);
+        }
+
+        .spin-btn:disabled {
             background: #cbd5e1;
             box-shadow: none;
             cursor: not-allowed;
         }
 
         h2.section-title {
-            font-size: 1.05rem;
+            font-size: 1.06rem;
             font-weight: 800;
             margin-bottom: 14px;
             color: var(--dark);
         }
 
-        .form-group { margin-bottom: 12px; }
+        .form-group {
+            margin-bottom: 13px;
+        }
+
         .form-row-2 {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -416,37 +338,60 @@
         label {
             display: block;
             font-size: 0.84rem;
-            font-weight: 600;
+            font-weight: 700;
             color: var(--muted);
             margin-bottom: 5px;
         }
 
-        input, select {
+        input[type="text"],
+        input[type="number"],
+        select {
             width: 100%;
-            padding: 10px 12px;
-            border: 1.5px solid var(--border);
-            border-radius: 10px;
+            padding: 10px 13px;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 11px;
             font-size: 0.94rem;
             outline: none;
             background: #fff;
+            transition: border-color 0.18s, box-shadow 0.18s;
         }
 
-        input:focus, select:focus { border-color: var(--primary); }
+        input[type="text"]:focus,
+        input[type="number"]:focus,
+        select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(255, 140, 0, 0.15);
+        }
+
+        input[type="range"] {
+            width: 100%;
+            accent-color: var(--primary-dark);
+            cursor: pointer;
+        }
 
         .toggle-item {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 10px 12px;
-            border: 1px solid var(--border);
-            border-radius: 12px;
+            padding: 11px 14px;
+            border: 1px solid var(--primary-border);
+            border-radius: 13px;
             margin-bottom: 10px;
             background: var(--primary-soft);
             gap: 12px;
         }
 
-        .toggle-text b { display: block; font-size: 0.9rem; color: var(--dark); }
-        .toggle-text small { font-size: 0.78rem; color: var(--muted); }
+        .toggle-text b {
+            display: block;
+            font-size: 0.9rem;
+            color: var(--dark);
+        }
+
+        .toggle-text small {
+            font-size: 0.78rem;
+            color: var(--muted);
+        }
+
         .toggle-item input[type="checkbox"] {
             width: 20px;
             height: 20px;
@@ -457,7 +402,7 @@
 
         .history-list {
             margin-top: 12px;
-            max-height: 280px;
+            max-height: 295px;
             overflow-y: auto;
         }
 
@@ -466,33 +411,29 @@
             justify-content: space-between;
             align-items: center;
             padding: 11px 12px;
-            border-bottom: 1px dashed var(--border);
+            border-bottom: 1px dashed #e2e8f0;
             font-size: 0.88rem;
             gap: 10px;
+            border-radius: 10px;
         }
 
-        .history-item:last-child { border-bottom: none; }
+        .history-item:hover {
+            background: #fffaf5;
+        }
+
+        .history-item:last-child {
+            border-bottom: none;
+        }
 
         .prize-tag {
             background: var(--primary-soft);
             color: var(--primary-dark);
             border: 1px solid var(--primary-border);
-            padding: 3px 9px;
+            padding: 4px 10px;
             border-radius: 999px;
-            font-weight: 700;
+            font-weight: 800;
             font-size: 0.78rem;
             white-space: nowrap;
-        }
-
-        .mode-chip {
-            display: inline-block;
-            font-size: 0.7rem;
-            font-weight: 700;
-            color: var(--primary-dark);
-            background: var(--primary-soft);
-            padding: 1px 6px;
-            border-radius: 5px;
-            margin-left: 4px;
         }
 
         .coupon-code {
@@ -508,26 +449,33 @@
 
         .claim-btn {
             border: none;
-            padding: 4px 8px;
+            padding: 4px 9px;
             border-radius: 7px;
             font-size: 0.74rem;
             font-weight: 700;
             cursor: pointer;
-            margin-top: 4px;
+            margin-top: 5px;
         }
 
-        .claim-btn.active-coupon { background: #dcfce7; color: #15803d; }
-        .claim-btn.used-coupon { background: #f1f5f9; color: var(--muted); }
+        .claim-btn.active-coupon {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .claim-btn.used-coupon {
+            background: #f1f5f9;
+            color: var(--muted);
+        }
 
         .btn-secondary {
             background: #f1f5f9;
             color: var(--dark);
-            border: 1px solid var(--border);
-            padding: 8px 12px;
-            border-radius: 9px;
+            border: 1px solid #e2e8f0;
+            padding: 8px 13px;
+            border-radius: 10px;
             cursor: pointer;
             font-size: 0.84rem;
-            font-weight: 600;
+            font-weight: 700;
         }
 
         .btn-danger {
@@ -535,10 +483,10 @@
             color: #b91c1c;
             border: 1px solid #fecaca;
             padding: 7px 11px;
-            border-radius: 9px;
+            border-radius: 10px;
             cursor: pointer;
             font-size: 0.82rem;
-            font-weight: 600;
+            font-weight: 700;
         }
 
         .btn-add {
@@ -546,21 +494,22 @@
             color: #fff;
             border: none;
             padding: 10px 16px;
-            border-radius: 10px;
+            border-radius: 11px;
             cursor: pointer;
             font-size: 0.9rem;
             font-weight: 700;
         }
 
         .btn-save {
-            background: var(--primary-dark);
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
             color: #fff;
             border: none;
             padding: 11px 20px;
-            border-radius: 10px;
+            border-radius: 11px;
             cursor: pointer;
             font-size: 0.94rem;
-            font-weight: 700;
+            font-weight: 800;
+            box-shadow: 0 6px 14px rgba(234, 88, 12, 0.24);
         }
 
         .prize-row {
@@ -573,22 +522,25 @@
 
         .prob-pill {
             font-size: 0.78rem;
-            font-weight: 700;
+            font-weight: 800;
             color: var(--primary-dark);
             text-align: center;
             background: var(--primary-soft);
             border: 1px solid var(--primary-border);
-            padding: 6px 4px;
+            padding: 7px 4px;
             border-radius: 8px;
         }
 
-        .hidden { display: none !important; }
+        .hidden {
+            display: none !important;
+        }
 
         .modal-backdrop {
             display: none;
             position: fixed;
             inset: 0;
             background: rgba(15, 23, 42, 0.7);
+            backdrop-filter: blur(3px);
             z-index: 1000;
             justify-content: center;
             align-items: center;
@@ -597,12 +549,12 @@
 
         .modal-box {
             background: #fff;
-            border-radius: 20px;
+            border-radius: 22px;
             padding: 26px 22px;
             max-width: 390px;
             width: 100%;
             text-align: center;
-            box-shadow: 0 22px 45px rgba(0,0,0,0.25);
+            box-shadow: 0 24px 48px rgba(0, 0, 0, 0.26);
             position: relative;
             z-index: 1002;
         }
@@ -612,13 +564,17 @@
             font-weight: 800;
             color: var(--primary-dark);
             margin: 12px 0;
-            padding: 13px;
+            padding: 14px;
             background: var(--primary-soft);
             border-radius: 14px;
             border: 1.5px dashed var(--primary);
         }
 
-        .modal-actions { display: flex; gap: 8px; margin-top: 14px; }
+        .modal-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 14px;
+        }
 
         #confettiCanvas {
             position: fixed;
@@ -637,16 +593,19 @@
             background: var(--dark);
             color: #fff;
             padding: 10px 16px;
-            border-radius: 10px;
+            border-radius: 12px;
             font-size: 0.88rem;
-            font-weight: 600;
+            font-weight: 700;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
             opacity: 0;
             pointer-events: none;
             transition: opacity 0.25s;
             z-index: 2000;
         }
 
-        .toast.show { opacity: 1; }
+        .toast.show {
+            opacity: 1;
+        }
 
         @media print {
             body * { visibility: hidden; }
@@ -656,9 +615,15 @@
         }
 
         @media (max-width: 900px) {
-            .stats-strip, .play-grid, .settings-grid { grid-template-columns: 1fr; }
-            .form-row-2, .box-grid { grid-template-columns: 1fr 1fr; }
-            .prize-row { grid-template-columns: 1fr 1fr; }
+            .stats-strip, .spin-grid, .settings-grid {
+                grid-template-columns: 1fr;
+            }
+            .form-row-2 {
+                grid-template-columns: 1fr;
+            }
+            .prize-row {
+                grid-template-columns: 1fr 1fr;
+            }
         }
     </style>
 </head>
@@ -668,21 +633,23 @@
     <div class="brand">
         <img src="442.png" alt="Logo" class="brand-logo" onerror="this.style.display='none'">
         <div>
-            <h1 id="headerTitle">Min print&copy — Game & Win</h1>
-            <small>Spin Wheel • Mystery Boxes • Scratch Card</small>
+            <h1 id="headerTitle">Min print&copy — Spin & Win</h1>
+            <small>Customer Rewards & Instant Discount Wheel</small>
         </div>
     </div>
     <div class="header-actions">
+        <button class="bgm-pill" id="headerBgmBtn" onclick="toggleBGMFromHeader()">♪ BGM: ON</button>
         <button class="install-btn" id="btnInstall" onclick="installPWA()">Install App</button>
-        <button class="nav-btn active" id="tabPlay" onclick="switchView('play')">ဂိမ်းကစားရန်</button>
+        <button class="nav-btn active" id="tabSpin" onclick="switchView('spin')">ကံစမ်းမဲလှည့်ရန်</button>
         <button class="nav-btn" id="tabSettings" onclick="switchView('settings')">ဆုမဲဆက်တင်</button>
     </div>
 </header>
 
 <div class="main-container">
+    <!-- TODAY STATS -->
     <div class="stats-strip">
         <div class="stat-box">
-            <span>ဒီနေ့ ကစားခဲ့သည့်အကြိမ်</span>
+            <span>ဒီနေ့ လှည့်ခဲ့သည့်အကြိမ်</span>
             <strong id="statTodaySpins">0</strong>
         </div>
         <div class="stat-box">
@@ -695,129 +662,92 @@
         </div>
     </div>
 
-    <!-- PLAY VIEW -->
-    <div id="playView">
-        <div class="game-switcher">
-            <button class="game-mode-btn active" id="modeWheelBtn" onclick="selectGameMode('wheel')">
-                🎡 Spin Wheel
-                <small>ကံစမ်းမဲစက်ဝိုင်း လှည့်ရန်</small>
-            </button>
-            <button class="game-mode-btn" id="modeBoxBtn" onclick="selectGameMode('box')">
-                🎁 Mystery Boxes
-                <small>ကံစမ်းသေတ္တာ (၆) လုံးထဲမှ ရွေးဖွင့်ရန်</small>
-            </button>
-            <button class="game-mode-btn" id="modeScratchBtn" onclick="selectGameMode('scratch')">
-                🪙 Scratch Card
-                <small>ကံစမ်းခြစ်မဲ ခြစ်ပြီး ဖော်ရန်</small>
-            </button>
+    <!-- SPIN VIEW -->
+    <div id="spinView" class="spin-grid">
+        <div class="card wheel-stage">
+            <span class="wheel-badge">MIN PRINT &amp; COPY REWARDS</span>
+            <div class="pointer"></div>
+            <div class="wheel-wrap">
+                <canvas id="wheelCanvas" width="340" height="340"></canvas>
+                <div class="wheel-center-logo" id="wheelCenterLogo">
+                    <img src="442.png" alt="MIN" onerror="this.parentElement.innerText='MIN'">
+                </div>
+            </div>
+            <button class="spin-btn" id="spinBtn" onclick="startSpin()">စက်ဝိုင်းလှည့်မည် (SPIN)</button>
         </div>
 
-        <div class="play-grid">
-            <!-- Left Game Stage -->
-            <div class="card stage-center" id="stageWheel">
-                <div class="pointer"></div>
-                <div class="wheel-wrap">
-                    <canvas id="wheelCanvas" width="330" height="330"></canvas>
-                    <div class="wheel-center-logo">
-                        <img src="442.png" alt="MIN" onerror="this.parentElement.innerText='MIN'">
-                    </div>
-                </div>
-                <button class="action-btn" id="spinBtn" onclick="startSpin()">စက်ဝိုင်းလှည့်မည် (SPIN)</button>
+        <div class="card">
+            <h2 class="section-title">ဝယ်ယူသူ အချက်အလက်</h2>
+            <div class="form-group">
+                <label id="voucherLabel">ဘောင်ချာ / အော်ဒါ နံပါတ် (Optional)</label>
+                <input type="text" id="voucherNo" placeholder="ဥပမာ - V-0045">
+            </div>
+            <div class="form-group">
+                <label>Customer အမည် သို့မဟုတ် ဖုန်းနံပါတ်</label>
+                <input type="text" id="custInfo" placeholder="ဥပမာ - မသီတာ / 09xxxxxxxxx">
             </div>
 
-            <div class="card stage-center hidden" id="stageBox">
-                <h2 class="section-title" style="margin-bottom:4px;">ကံစမ်းသေတ္တာ (၁) လုံး ရွေးချယ်ဖွင့်ပါ</h2>
-                <p style="font-size:0.82rem; color:var(--muted); margin-bottom:10px;">
-                    ရွေးလိုက်တဲ့ သေတ္တာထဲက ဆုမဲကို ရရှိမည်ဖြစ်ပြီး ကျန်သေတ္တာများကိုလည်း ဖွင့်ပြပေးပါမည်။
-                </p>
-                <div class="box-grid" id="mysteryBoxGrid"></div>
-                <button class="action-btn" id="resetBoxesBtn" onclick="initMysteryBoxes()">သေတ္တာအသစ် ပြန်စီမည်</button>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-top:18px;">
+                <h2 class="section-title" style="margin-bottom:0;">လှည့်ခဲ့သော မှတ်တမ်း</h2>
+                <button class="btn-secondary" onclick="clearHistory()">မှတ်တမ်းရှင်းရန်</button>
             </div>
-
-            <div class="card stage-center hidden" id="stageScratch">
-                <h2 class="section-title" style="margin-bottom:4px;">ကံစမ်းခြစ်မဲကို ခြစ်ယူပါ</h2>
-                <p style="font-size:0.82rem; color:var(--muted); margin-bottom:12px;">
-                    ငွေရောင်မျက်နှာပြင်ပေါ်တွင် လက် သို့မဟုတ် Mouse ဖြင့် ခြစ်ပါ။
-                </p>
-                <div class="scratch-stage">
-                    <div class="scratch-underlay">
-                        <small>YOUR PRIZE</small>
-                        <div class="scratch-prize" id="scratchPrizeText">5% OFF</div>
-                    </div>
-                    <canvas id="scratchCanvas" width="320" height="185"></canvas>
-                </div>
-                <button class="action-btn" id="newScratchBtn" onclick="setupScratchCard()">ခြစ်မဲအသစ် ထုတ်မည်</button>
-            </div>
-
-            <!-- Right Customer & History -->
-            <div class="card">
-                <h2 class="section-title">ဝယ်ယူသူ အချက်အလက်</h2>
-                <div class="form-group">
-                    <label id="voucherLabel">ဘောင်ချာ / အော်ဒါ နံပါတ် (Optional)</label>
-                    <input type="text" id="voucherNo" placeholder="ဥပမာ - V-0045">
-                </div>
-                <div class="form-group">
-                    <label>Customer အမည် သို့မဟုတ် ဖုန်းနံပါတ်</label>
-                    <input type="text" id="custInfo" placeholder="ဥပမာ - မသီတာ / 09xxxxxxxxx">
-                </div>
-
-                <div style="display:flex; justify-content:space-between; align-items:center; margin-top:18px;">
-                    <h2 class="section-title" style="margin-bottom:0;">ကစားခဲ့သော မှတ်တမ်း</h2>
-                    <button class="btn-secondary" onclick="clearHistory()">မှတ်တမ်းရှင်းရန်</button>
-                </div>
-                <div class="history-list" id="historyList"></div>
-            </div>
+            <div class="history-list" id="historyList"></div>
         </div>
     </div>
 
     <!-- SETTINGS VIEW -->
     <div id="settingsView" class="hidden">
         <div class="settings-grid">
+            <!-- Left: Function & Sound Controls -->
             <div class="card">
-                <h2 class="section-title">Function & အသံ ဆက်တင်များ</h2>
+                <h2 class="section-title">Function & နောက်ခံတီးလုံး ဆက်တင်များ</h2>
 
                 <div class="form-group">
                     <label>ဆိုင်အမည် / Header စာသား</label>
-                    <input type="text" id="cfgShopName" placeholder="Min print&copy — Game & Win">
-                </div>
-
-                <div class="form-group">
-                    <label>မူလ ဂိမ်းပုံစံ (Default Game)</label>
-                    <select id="cfgDefaultGame">
-                        <option value="wheel">Spin Wheel (စက်ဝိုင်း)</option>
-                        <option value="box">Mystery Boxes (သေတ္တာရွေး)</option>
-                        <option value="scratch">Scratch Card (ခြစ်မဲ)</option>
-                    </select>
+                    <input type="text" id="cfgShopName" placeholder="Min print&copy — Spin & Win">
                 </div>
 
                 <div class="form-row-2">
                     <div class="form-group">
-                        <label>Wheel လှည့်ချိန် (စက္ကန့်)</label>
+                        <label>လှည့်ချိန် (စက္ကန့်)</label>
                         <input type="number" id="cfgDuration" min="1.5" max="10" step="0.5" value="3.8">
                     </div>
                     <div class="form-group">
-                        <label>Wheel အပိုလှည့်ပတ်အကြိမ်</label>
+                        <label>အပိုလှည့်ပတ်အရေအတွက်</label>
                         <input type="number" id="cfgExtraSpins" min="2" max="15" step="1" value="6">
                     </div>
                 </div>
 
                 <div class="form-group">
-                    <label>Customer တစ်ဦး တစ်နေ့ ကစားခွင့်အများဆုံး (0 = အကန့်အသတ်မရှိ)</label>
+                    <label>Customer တစ်ဦး တစ်နေ့ လှည့်ခွင့်အများဆုံး (0 = အကန့်အသတ်မရှိ)</label>
                     <input type="number" id="cfgDailyLimit" min="0" max="50" step="1" value="0">
                 </div>
 
                 <div class="toggle-item">
                     <div class="toggle-text">
-                        <b>နောက်ခံအသံ & Sound Effects</b>
-                        <small>ဂိမ်းကစားနေစဉ်နှင့် ဆုထွက်ချိန် အသံဖွင့်မည်</small>
+                        <b>နောက်ခံတီးလုံး (Ambient Background Music)</b>
+                        <small>ဆိုင်ထဲမှာ ငြိမ့်ညောင်းတဲ့ တီးလုံးလေး ဆက်တိုက်တီးနေမည်</small>
+                    </div>
+                    <input type="checkbox" id="cfgBgm">
+                </div>
+
+                <div class="form-group">
+                    <label>နောက်ခံတီးလုံး အသံအတိုးအကျယ်: <span id="bgmVolLabel">35%</span></label>
+                    <input type="range" id="cfgBgmVol" min="0" max="100" step="5" value="35" oninput="document.getElementById('bgmVolLabel').innerText = this.value + '%'; previewBgmVolume(this.value);">
+                </div>
+
+                <div class="toggle-item">
+                    <div class="toggle-text">
+                        <b>Spin & Win Sound Effects</b>
+                        <small>လှည့်နေစဉ် Tick အသံနှင့် ဆုထွက်ချိန် အသံဖွင့်မည်</small>
                     </div>
                     <input type="checkbox" id="cfgSound">
                 </div>
 
                 <div class="toggle-item">
                     <div class="toggle-text">
-                        <b>1 Order / 1 Play ထိန်းချုပ်မှု</b>
-                        <small>ဘောင်ချာနံပါတ်တူ ထပ်ကစားခွင့် မပေးပါ</small>
+                        <b>1 Order / 1 Spin ထိန်းချုပ်မှု</b>
+                        <small>ဘောင်ချာနံပါတ်တူ ထပ်လှည့်ခွင့် မပေးပါ</small>
                     </div>
                     <input type="checkbox" id="cfgLockVoucher">
                 </div>
@@ -825,14 +755,14 @@
                 <div class="toggle-item">
                     <div class="toggle-text">
                         <b>ဘောင်ချာနံပါတ် မဖြစ်မနေထည့်ရန်</b>
-                        <small>ဘောင်ချာနံပါတ် မထည့်ဘဲ ကစားခွင့်မပေးပါ</small>
+                        <small>ဘောင်ချာနံပါတ် မထည့်ဘဲ လှည့်ခွင့်မပေးပါ</small>
                     </div>
                     <input type="checkbox" id="cfgRequireVoucher">
                 </div>
 
                 <div class="toggle-item">
                     <div class="toggle-text">
-                        <b>ကစားပြီးနောက် Input များ ရှင်းရန်</b>
+                        <b>လှည့်ပြီးနောက် Input များ ရှင်းရန်</b>
                         <small>ဘောင်ချာနှင့် Customer အချက်အလက်ကို အလိုအလျောက် ရှင်းမည်</small>
                     </div>
                     <input type="checkbox" id="cfgAutoClear">
@@ -843,7 +773,7 @@
                     <button class="btn-secondary" onclick="resetAllDefaults()">မူလအတိုင်း ပြန်ထားမည်</button>
                 </div>
 
-                <hr style="border:none; border-top:1px solid var(--border); margin:18px 0;">
+                <hr style="border:none; border-top:1px solid #e2e8f0; margin:18px 0;">
                 <h2 class="section-title">Backup / Restore Data</h2>
                 <div style="display:flex; gap:10px; flex-wrap:wrap;">
                     <button class="btn-secondary" onclick="exportDataJSON()">Backup ဖိုင်ထုတ်မည်</button>
@@ -854,10 +784,11 @@
                 </div>
             </div>
 
+            <!-- Right: Prizes & Probabilities -->
             <div class="card">
                 <h2 class="section-title">ဆုမဲ / လျှော့ဈေး အကွက်များ</h2>
                 <p style="font-size:0.83rem; color:var(--muted); margin-bottom:14px;">
-                    ဂိမ်း (၃) မျိုးစလုံးအတွက် ဆုမဲနှင့် ထွက်နှုန်း (%) ကို ဤနေရာမှ တစ်ပြိုင်တည်း ထိန်းချုပ်နိုင်ပါသည်။
+                    "ထွက်နှုန်း (Weight)" များလေ ဆုမဲထွက်နိုင်ခြေ (%) ပိုများလေ ဖြစ်ပါသည်။
                 </p>
                 <div id="prizeEditorList"></div>
                 <div style="display:flex; gap:10px; margin-top:14px; flex-wrap:wrap;">
@@ -884,7 +815,7 @@
             <button class="btn-secondary" style="flex:1;" onclick="copyCoupon()">Copy Code</button>
             <button class="btn-secondary" style="flex:1;" onclick="window.print()">Print</button>
         </div>
-        <button class="action-btn" style="margin-top:10px; padding:11px 20px;" onclick="closeModal()">အိုကေ (ဆက်လက်အသုံးပြုမည်)</button>
+        <button class="spin-btn" style="margin-top:10px; padding:11px 20px;" onclick="closeModal()">အိုကေ (ဆက်လက်အသုံးပြုမည်)</button>
     </div>
 </div>
 
@@ -914,11 +845,12 @@
     const orangePalette = ["#FF8C00", "#ea580c", "#1e293b", "#f59e0b", "#059669", "#d97706"];
 
     const defaultConfig = {
-        shopName: "Min print&copy — Game & Win",
-        defaultGame: "wheel",
+        shopName: "Min print&copy — Spin & Win",
         durationSec: 3.8,
         extraSpins: 6,
         dailyLimit: 0,
+        bgmEnabled: true,
+        bgmVolume: 35,
         soundEnabled: true,
         lockVoucher: true,
         requireVoucher: false,
@@ -939,9 +871,12 @@
     let spinHistory = JSON.parse(localStorage.getItem("min_spin_history")) || [];
     let usedVouchers = JSON.parse(localStorage.getItem("min_spin_vouchers")) || [];
 
-    let currentGameMode = config.defaultGame || "wheel";
-
+    // Web Audio API: SFX + Ambient Background Music
     let audioCtx = null;
+    let bgmGainNode = null;
+    let bgmTimer = null;
+    let bgmStep = 0;
+
     function getAudioCtx() {
         if (!audioCtx) {
             const AudioContextClass = window.AudioContext || window.webkitAudioContext;
@@ -953,20 +888,104 @@
         return audioCtx;
     }
 
-    function playTickSound(freq = 820) {
+    function getBgmGainValue() {
+        const vol = Math.max(0, Math.min(100, Number(config.bgmVolume) ?? 35));
+        return (vol / 100) * 0.14;
+    }
+
+    function previewBgmVolume(val) {
+        if (bgmGainNode && audioCtx) {
+            const scaled = (Math.max(0, Math.min(100, Number(val) || 0)) / 100) * 0.14;
+            bgmGainNode.gain.setTargetAtTime(scaled, audioCtx.currentTime, 0.05);
+        }
+    }
+
+    function startBGM() {
+        if (!config.bgmEnabled) return;
+        const ctxAudio = getAudioCtx();
+        if (!ctxAudio) return;
+
+        if (!bgmGainNode) {
+            bgmGainNode = ctxAudio.createGain();
+            bgmGainNode.connect(ctxAudio.destination);
+        }
+        bgmGainNode.gain.setTargetAtTime(getBgmGainValue(), ctxAudio.currentTime, 0.08);
+
+        if (bgmTimer) return;
+
+        // Warm pentatonic/major ambient arpeggio pattern (C4, E4, G4, A4, G4, E4, D4, G3)
+        const melody = [261.63, 329.63, 392.0, 440.0, 392.0, 329.63, 293.66, 196.0];
+        bgmTimer = setInterval(() => {
+            if (!config.bgmEnabled || !audioCtx || audioCtx.state !== "running") return;
+            const freq = melody[bgmStep % melody.length];
+            bgmStep++;
+
+            const now = audioCtx.currentTime;
+            const osc = audioCtx.createOscillator();
+            const noteGain = ctxAudio.createGain();
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(freq, now);
+
+            noteGain.gain.setValueAtTime(0.001, now);
+            noteGain.gain.linearRampToValueAtTime(0.45, now + 0.06);
+            noteGain.gain.exponentialRampToValueAtTime(0.001, now + 0.52);
+
+            osc.connect(noteGain);
+            noteGain.connect(bgmGainNode);
+            osc.start(now);
+            osc.stop(now + 0.55);
+        }, 560);
+    }
+
+    function stopBGM() {
+        if (bgmTimer) {
+            clearInterval(bgmTimer);
+            bgmTimer = null;
+        }
+        if (bgmGainNode && audioCtx) {
+            bgmGainNode.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.05);
+        }
+    }
+
+    function syncBGMState() {
+        const btn = document.getElementById("headerBgmBtn");
+        btn.innerText = config.bgmEnabled ? `♪ BGM: ON (${config.bgmVolume}%)` : "♪ BGM: OFF";
+        if (config.bgmEnabled) {
+            startBGM();
+        } else {
+            stopBGM();
+        }
+    }
+
+    function toggleBGMFromHeader() {
+        config.bgmEnabled = !config.bgmEnabled;
+        localStorage.setItem("min_spin_config", JSON.stringify(config));
+        const cfgCheck = document.getElementById("cfgBgm");
+        if (cfgCheck) cfgCheck.checked = config.bgmEnabled;
+        if (config.bgmEnabled) {
+            getAudioCtx();
+            startBGM();
+        } else {
+            stopBGM();
+        }
+        syncBGMState();
+        showToast(config.bgmEnabled ? "နောက်ခံတီးလုံး ဖွင့်လိုက်ပါပြီ" : "နောက်ခံတီးလုံး ပိတ်လိုက်ပါပြီ");
+    }
+
+    function playTickSound() {
         if (!config.soundEnabled) return;
         const ctxAudio = getAudioCtx();
         if (!ctxAudio) return;
         const osc = ctxAudio.createOscillator();
         const gain = ctxAudio.createGain();
         osc.type = "triangle";
-        osc.frequency.setValueAtTime(freq, ctxAudio.currentTime);
-        gain.gain.setValueAtTime(0.07, ctxAudio.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, ctxAudio.currentTime + 0.04);
+        osc.frequency.setValueAtTime(840, ctxAudio.currentTime);
+        gain.gain.setValueAtTime(0.08, ctxAudio.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctxAudio.currentTime + 0.045);
         osc.connect(gain);
         gain.connect(ctxAudio.destination);
         osc.start();
-        osc.stop(ctxAudio.currentTime + 0.045);
+        osc.stop(ctxAudio.currentTime + 0.05);
     }
 
     function playWinSound(isRetry) {
@@ -989,6 +1008,12 @@
         });
     }
 
+    const canvas = document.getElementById("wheelCanvas");
+    const ctx = canvas.getContext("2d");
+    let currentAngle = 0;
+    let isSpinning = false;
+    let lastTickSlice = -1;
+
     function getTodayKey() {
         return new Date().toLocaleDateString("en-CA");
     }
@@ -1006,14 +1031,18 @@
         document.getElementById("voucherLabel").innerText = config.requireVoucher
             ? "ဘောင်ချာ / အော်ဒါ နံပါတ် (မဖြစ်မနေထည့်ရန်)"
             : "ဘောင်ချာ / အော်ဒါ နံပါတ် (Optional)";
+        syncBGMState();
     }
 
     function populateSettingsForm() {
         document.getElementById("cfgShopName").value = config.shopName;
-        document.getElementById("cfgDefaultGame").value = config.defaultGame || "wheel";
         document.getElementById("cfgDuration").value = config.durationSec;
         document.getElementById("cfgExtraSpins").value = config.extraSpins;
         document.getElementById("cfgDailyLimit").value = config.dailyLimit || 0;
+        document.getElementById("cfgBgm").checked = !!config.bgmEnabled;
+        const vol = config.bgmVolume ?? 35;
+        document.getElementById("cfgBgmVol").value = vol;
+        document.getElementById("bgmVolLabel").innerText = `${vol}%`;
         document.getElementById("cfgSound").checked = !!config.soundEnabled;
         document.getElementById("cfgLockVoucher").checked = !!config.lockVoucher;
         document.getElementById("cfgRequireVoucher").checked = !!config.requireVoucher;
@@ -1021,57 +1050,81 @@
     }
 
     function switchView(view) {
-        document.getElementById("playView").classList.toggle("hidden", view !== "play");
+        document.getElementById("spinView").classList.toggle("hidden", view !== "spin");
         document.getElementById("settingsView").classList.toggle("hidden", view !== "settings");
-        document.getElementById("tabPlay").classList.toggle("active", view === "play");
+        document.getElementById("tabSpin").classList.toggle("active", view === "spin");
         document.getElementById("tabSettings").classList.toggle("active", view === "settings");
         if (view === "settings") {
             populateSettingsForm();
             renderPrizeEditor();
-        } else {
+        }
+        if (view === "spin") {
             applyConfigToUI();
-            selectGameMode(currentGameMode);
+            drawWheel(currentAngle);
             updateStats();
         }
     }
 
-    function selectGameMode(mode) {
-        currentGameMode = mode;
-        document.getElementById("modeWheelBtn").classList.toggle("active", mode === "wheel");
-        document.getElementById("modeBoxBtn").classList.toggle("active", mode === "box");
-        document.getElementById("modeScratchBtn").classList.toggle("active", mode === "scratch");
+    function drawWheel(angleRad) {
+        const cx = canvas.width / 2;
+        const cy = canvas.height / 2;
+        const radius = cx - 4;
+        const count = prizes.length;
+        const sliceAngle = (Math.PI * 2) / count;
 
-        document.getElementById("stageWheel").classList.toggle("hidden", mode !== "wheel");
-        document.getElementById("stageBox").classList.toggle("hidden", mode !== "box");
-        document.getElementById("stageScratch").classList.toggle("hidden", mode !== "scratch");
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-        if (mode === "wheel") drawWheel(currentAngle);
-        if (mode === "box") initMysteryBoxes();
-        if (mode === "scratch") setupScratchCard();
+        for (let i = 0; i < count; i++) {
+            const start = angleRad + i * sliceAngle;
+            const end = start + sliceAngle;
+
+            ctx.beginPath();
+            ctx.moveTo(cx, cy);
+            ctx.arc(cx, cy, radius, start, end);
+            ctx.closePath();
+            ctx.fillStyle = prizes[i].color || "#FF8C00";
+            ctx.fill();
+            ctx.lineWidth = 2;
+            ctx.strokeStyle = "#ffffff";
+            ctx.stroke();
+
+            ctx.save();
+            ctx.translate(cx, cy);
+            ctx.rotate(start + sliceAngle / 2);
+            ctx.textAlign = "right";
+            ctx.fillStyle = "#ffffff";
+            ctx.font = "bold 14px sans-serif";
+            ctx.fillText(prizes[i].label, radius - 14, 5);
+            ctx.restore();
+        }
     }
 
     function pickWeightedIndex() {
         const totalWeight = prizes.reduce((sum, p) => sum + Math.max(1, Number(p.weight) || 1), 0);
         let rand = Math.random() * totalWeight;
         for (let i = 0; i < prizes.length; i++) {
-            rand -= Math.max(1, Number(p.weight) || 1);
+            rand -= Math.max(1, Number(prizes[i].weight) || 1);
             if (rand <= 0) return i;
         }
         return 0;
     }
 
-    function canStartGame() {
+    function startSpin() {
+        if (isSpinning || prizes.length < 2) return;
+
         const vNo = document.getElementById("voucherNo").value.trim();
         const cust = document.getElementById("custInfo").value.trim();
 
         if (config.requireVoucher && !vNo) {
             alert("ကျေးဇူးပြု၍ ဘောင်ချာ / အော်ဒါ နံပါတ် ထည့်သွင်းပါ။");
-            return false;
+            return;
         }
+
         if (config.lockVoucher && vNo && usedVouchers.includes(vNo.toLowerCase())) {
-            alert(`ဘောင်ချာနံပါတ် "${vNo}" သည် ပြီးခဲ့ပြီးသား ဖြစ်ပါသည်။`);
-            return false;
+            alert(`ဘောင်ချာနံပါတ် "${vNo}" သည် ကံစမ်းမဲ လှည့်ပြီးသား ဖြစ်ပါသည်။`);
+            return;
         }
+
         const dailyLimit = Number(config.dailyLimit) || 0;
         if (dailyLimit > 0 && cust) {
             const todayKey = getTodayKey();
@@ -1079,59 +1132,14 @@
                 h => h.dayKey === todayKey && h.customer.toLowerCase() === cust.toLowerCase()
             ).length;
             if (custTodayCount >= dailyLimit) {
-                alert(`"${cust}" အတွက် ဒီနေ့ ကစားခွင့် (${dailyLimit} ကြိမ်) ပြည့်သွားပါပြီ။`);
-                return false;
+                alert(`"${cust}" အတွက် ဒီနေ့ လှည့်ခွင့် (${dailyLimit} ကြိမ်) ပြည့်သွားပါပြီ။`);
+                return;
             }
         }
-        return true;
-    }
-
-    // 1. SPIN WHEEL
-    const wheelCanvas = document.getElementById("wheelCanvas");
-    const wheelCtx = wheelCanvas.getContext("2d");
-    let currentAngle = 0;
-    let isSpinning = false;
-    let lastTickSlice = -1;
-
-    function drawWheel(angleRad) {
-        const cx = wheelCanvas.width / 2;
-        const cy = wheelCanvas.height / 2;
-        const radius = cx - 4;
-        const count = prizes.length;
-        const sliceAngle = (Math.PI * 2) / count;
-
-        wheelCtx.clearRect(0, 0, wheelCanvas.width, wheelCanvas.height);
-
-        for (let i = 0; i < count; i++) {
-            const start = angleRad + i * sliceAngle;
-            const end = start + sliceAngle;
-
-            wheelCtx.beginPath();
-            wheelCtx.moveTo(cx, cy);
-            wheelCtx.arc(cx, cy, radius, start, end);
-            wheelCtx.closePath();
-            wheelCtx.fillStyle = prizes[i].color || "#FF8C00";
-            wheelCtx.fill();
-            wheelCtx.lineWidth = 2;
-            wheelCtx.strokeStyle = "#ffffff";
-            wheelCtx.stroke();
-
-            wheelCtx.save();
-            wheelCtx.translate(cx, cy);
-            wheelCtx.rotate(start + sliceAngle / 2);
-            wheelCtx.textAlign = "right";
-            wheelCtx.fillStyle = "#ffffff";
-            wheelCtx.font = "bold 13.5px sans-serif";
-            wheelCtx.fillText(prizes[i].label, radius - 14, 5);
-            wheelCtx.restore();
-        }
-    }
-
-    function startSpin() {
-        if (isSpinning || prizes.length < 2) return;
-        if (!canStartGame()) return;
 
         getAudioCtx();
+        if (config.bgmEnabled) startBGM();
+
         isSpinning = true;
         lastTickSlice = -1;
         document.getElementById("spinBtn").disabled = true;
@@ -1139,6 +1147,7 @@
         const targetIndex = pickWeightedIndex();
         const count = prizes.length;
         const sliceAngle = (Math.PI * 2) / count;
+
         const targetSliceCenter = targetIndex * sliceAngle + sliceAngle / 2;
         const desiredFinalMod = ((-Math.PI / 2 - targetSliceCenter) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
         const currentMod = ((currentAngle) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
@@ -1146,8 +1155,9 @@
         if (delta < 0) delta += Math.PI * 2;
 
         const spinsCount = Math.max(2, Math.min(15, Number(config.extraSpins) || 6));
+        const extraSpins = spinsCount * Math.PI * 2;
         const startAngle = currentAngle;
-        const totalDelta = spinsCount * Math.PI * 2 + delta;
+        const totalDelta = extraSpins + delta;
         const duration = Math.max(1500, Math.min(10000, (Number(config.durationSec) || 3.8) * 1000));
         const startTime = performance.now();
 
@@ -1160,7 +1170,7 @@
             const currentSlice = Math.floor((currentAngle + Math.PI / 2) / sliceAngle);
             if (currentSlice !== lastTickSlice) {
                 lastTickSlice = currentSlice;
-                playTickSound(840);
+                playTickSound();
             }
 
             drawWheel(currentAngle);
@@ -1170,148 +1180,13 @@
             } else {
                 isSpinning = false;
                 document.getElementById("spinBtn").disabled = false;
-                recordWin(prizes[targetIndex], "Spin");
+                finishSpin(prizes[targetIndex], vNo);
             }
         }
+
         requestAnimationFrame(animate);
     }
 
-    // 2. MYSTERY BOXES
-    let boxPool = [];
-    let boxPicked = false;
-
-    function initMysteryBoxes() {
-        boxPicked = false;
-        boxPool = Array.from({ length: 6 }, () => prizes[pickWeightedIndex()]);
-        const grid = document.getElementById("mysteryBoxGrid");
-        grid.innerHTML = boxPool.map((p, idx) => `
-            <div class="mystery-box" id="mbox-${idx}" onclick="openMysteryBox(${idx})">
-                <div class="box-icon">🎁</div>
-                <div class="box-label">Box #${idx + 1}</div>
-            </div>
-        `).join("");
-    }
-
-    function openMysteryBox(idx) {
-        if (boxPicked) return;
-        if (!canStartGame()) return;
-
-        getAudioCtx();
-        playTickSound(660);
-        boxPicked = true;
-
-        const chosen = boxPool[idx];
-        boxPool.forEach((p, i) => {
-            const el = document.getElementById(`mbox-${i}`);
-            if (!el) return;
-            if (i === idx) {
-                el.classList.add("opened");
-                el.innerHTML = `<div class="box-icon">🎉</div><div class="box-label">${p.label}</div>`;
-            } else {
-                el.classList.add("peeked");
-                el.innerHTML = `<div class="box-icon">📦</div><div class="box-label" style="font-size:0.75rem;">${p.label}</div>`;
-            }
-        });
-
-        setTimeout(() => {
-            recordWin(chosen, "Box");
-        }, 350);
-    }
-
-    // 3. SCRATCH CARD
-    const scratchCanvas = document.getElementById("scratchCanvas");
-    const scratchCtx = scratchCanvas.getContext("2d");
-    let scratchPrize = null;
-    let isScratching = false;
-    let scratchRevealed = false;
-    let lastScratchSoundTime = 0;
-
-    function setupScratchCard() {
-        scratchRevealed = false;
-        isScratching = false;
-        scratchPrize = prizes[pickWeightedIndex()];
-        document.getElementById("scratchPrizeText").innerText = scratchPrize.label;
-
-        scratchCtx.globalCompositeOperation = "source-over";
-        const grad = scratchCtx.createLinearGradient(0, 0, scratchCanvas.width, scratchCanvas.height);
-        grad.addColorStop(0, "#cbd5e1");
-        grad.addColorStop(0.5, "#94a3b8");
-        grad.addColorStop(1, "#64748b");
-        scratchCtx.fillStyle = grad;
-        scratchCtx.fillRect(0, 0, scratchCanvas.width, scratchCanvas.height);
-
-        scratchCtx.fillStyle = "#ffffff";
-        scratchCtx.font = "bold 16px sans-serif";
-        scratchCtx.textAlign = "center";
-        scratchCtx.fillText("✨ SCRATCH HERE ✨", scratchCanvas.width / 2, scratchCanvas.height / 2 + 5);
-    }
-
-    function getScratchPos(e) {
-        const rect = scratchCanvas.getBoundingClientRect();
-        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-        const scaleX = scratchCanvas.width / rect.width;
-        const scaleY = scratchCanvas.height / rect.height;
-        return {
-            x: (clientX - rect.left) * scaleX,
-            y: (clientY - rect.top) * scaleY
-        };
-    }
-
-    function checkScratchPercent() {
-        if (scratchRevealed) return;
-        const imgData = scratchCtx.getImageData(0, 0, scratchCanvas.width, scratchCanvas.height).data;
-        let transparentPixels = 0;
-        let total = 0;
-        for (let i = 3; i < imgData.length; i += 16) {
-            total++;
-            if (imgData[i] < 128) transparentPixels++;
-        }
-        if (transparentPixels / total > 0.45) {
-            scratchRevealed = true;
-            scratchCtx.clearRect(0, 0, scratchCanvas.width, scratchCanvas.height);
-            recordWin(scratchPrize, "Scratch");
-        }
-    }
-
-    function handleScratchMove(e) {
-        if (!isScratching || scratchRevealed) return;
-        e.preventDefault();
-        const pos = getScratchPos(e);
-        scratchCtx.globalCompositeOperation = "destination-out";
-        scratchCtx.beginPath();
-        scratchCtx.arc(pos.x, pos.y, 22, 0, Math.PI * 2);
-        scratchCtx.fill();
-
-        const now = performance.now();
-        if (now - lastScratchSoundTime > 90) {
-            lastScratchSoundTime = now;
-            playTickSound(960);
-        }
-        checkScratchPercent();
-    }
-
-    scratchCanvas.addEventListener("mousedown", (e) => {
-        if (scratchRevealed) return;
-        if (!canStartGame()) return;
-        getAudioCtx();
-        isScratching = true;
-        handleScratchMove(e);
-    });
-    window.addEventListener("mouseup", () => { isScratching = false; });
-    scratchCanvas.addEventListener("mousemove", handleScratchMove);
-
-    scratchCanvas.addEventListener("touchstart", (e) => {
-        if (scratchRevealed) return;
-        if (!canStartGame()) return;
-        getAudioCtx();
-        isScratching = true;
-        handleScratchMove(e);
-    }, { passive: false });
-    window.addEventListener("touchend", () => { isScratching = false; });
-    scratchCanvas.addEventListener("touchmove", handleScratchMove, { passive: false });
-
-    // COUPON, HISTORY & MODAL
     function generateCouponCode() {
         const num = Math.floor(1000 + Math.random() * 9000);
         return `MIN-${num}`;
@@ -1324,7 +1199,7 @@
         cCanvas.height = window.innerHeight;
         cCanvas.style.display = "block";
 
-        const colors = ["#FF8C00", "#ea580c", "#f59e0b", "#10b981", "#1e293b"];
+        const colors = ["#FF8C00", "#ea580c", "#f59e0b", "#10b981", "#0f172a"];
         const pieces = Array.from({ length: 85 }, () => ({
             x: Math.random() * cCanvas.width,
             y: -20 - Math.random() * 140,
@@ -1362,8 +1237,7 @@
         requestAnimationFrame(step);
     }
 
-    function recordWin(prize, gameLabel) {
-        const vNo = document.getElementById("voucherNo").value.trim();
+    function finishSpin(prize, vNo) {
         const cust = document.getElementById("custInfo").value.trim() || "General Customer";
         const timeStr = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
         const dayKey = getTodayKey();
@@ -1381,7 +1255,6 @@
         const record = {
             id: Date.now() + "_" + Math.random().toString(36).slice(2, 6),
             dayKey,
-            game: gameLabel,
             voucher: vNo || "-",
             customer: cust,
             prize: prize.label,
@@ -1395,7 +1268,7 @@
         renderHistory();
         updateStats();
 
-        document.getElementById("modalCust").innerText = `${cust}${vNo ? " (" + vNo + ")" : ""} • ${gameLabel}`;
+        document.getElementById("modalCust").innerText = `${cust}${vNo ? " (" + vNo + ")" : ""}`;
         document.getElementById("modalPrizeText").innerText = prize.label;
         document.getElementById("modalCouponCode").innerText = coupon;
         document.getElementById("resultModal").style.display = "flex";
@@ -1438,7 +1311,7 @@
     function renderHistory() {
         const list = document.getElementById("historyList");
         if (!spinHistory.length) {
-            list.innerHTML = `<div style="text-align:center; color:var(--muted); padding:20px;">ကစားထားသော မှတ်တမ်း မရှိသေးပါ</div>`;
+            list.innerHTML = `<div style="text-align:center; color:var(--muted); padding:20px;">လှည့်ထားသော မှတ်တမ်း မရှိသေးပါ</div>`;
             return;
         }
         list.innerHTML = spinHistory.map(h => {
@@ -1446,7 +1319,7 @@
             return `
                 <div class="history-item">
                     <div>
-                        <b>${h.customer}</b> <span class="mode-chip">${h.game || "Spin"}</span>
+                        <b>${h.customer}</b>
                         <div style="font-size:0.78rem; color:var(--muted);">Voucher: ${h.voucher} • ${h.time}</div>
                         ${hasCoupon ? `<span class="coupon-code">Code: ${h.coupon}</span>` : ""}
                     </div>
@@ -1466,7 +1339,7 @@
     }
 
     function clearHistory() {
-        if (confirm("မှတ်တမ်းများကို ဖျက်မှာ သေချာပါသလား?")) {
+        if (confirm("လှည့်ထားသော မှတ်တမ်းများကို ဖျက်မှာ သေချာပါသလား?")) {
             spinHistory = [];
             usedVouchers = [];
             localStorage.removeItem("min_spin_history");
@@ -1514,10 +1387,11 @@
         const rawName = document.getElementById("cfgShopName").value.trim();
         config = {
             shopName: rawName || defaultConfig.shopName,
-            defaultGame: document.getElementById("cfgDefaultGame").value || "wheel",
             durationSec: Math.max(1.5, Math.min(10, parseFloat(document.getElementById("cfgDuration").value) || 3.8)),
             extraSpins: Math.max(2, Math.min(15, parseInt(document.getElementById("cfgExtraSpins").value, 10) || 6)),
             dailyLimit: Math.max(0, Math.min(50, parseInt(document.getElementById("cfgDailyLimit").value, 10) || 0)),
+            bgmEnabled: document.getElementById("cfgBgm").checked,
+            bgmVolume: Math.max(0, Math.min(100, parseInt(document.getElementById("cfgBgmVol").value, 10) || 0)),
             soundEnabled: document.getElementById("cfgSound").checked,
             lockVoucher: document.getElementById("cfgLockVoucher").checked,
             requireVoucher: document.getElementById("cfgRequireVoucher").checked,
@@ -1533,6 +1407,12 @@
         localStorage.setItem("min_spin_config", JSON.stringify(config));
         localStorage.setItem("min_spin_prizes", JSON.stringify(prizes));
         applyConfigToUI();
+        if (config.bgmEnabled) {
+            getAudioCtx();
+            startBGM();
+        } else {
+            stopBGM();
+        }
         drawWheel(currentAngle);
         showToast("ဆက်တင်အားလုံး သိမ်းဆည်းပြီးပါပြီ");
     }
@@ -1557,7 +1437,7 @@
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
         a.href = url;
-        a.download = "min-game-backup.json";
+        a.download = "min-spin-backup.json";
         a.click();
         URL.revokeObjectURL(url);
     }
@@ -1584,7 +1464,7 @@
                 renderHistory();
                 updateStats();
                 applyConfigToUI();
-                selectGameMode(config.defaultGame || "wheel");
+                drawWheel(currentAngle);
                 showToast("Backup ပြန်ထည့်ပြီးပါပြီ");
             } catch {
                 alert("Backup ဖိုင်ပုံစံ မှားယွင်းနေပါသည်။");
@@ -1593,8 +1473,16 @@
         reader.readAsText(file);
     }
 
+    // Unlock audio on first user gesture if BGM is enabled
+    document.addEventListener("pointerdown", () => {
+        if (config.bgmEnabled) {
+            getAudioCtx();
+            startBGM();
+        }
+    }, { once: true });
+
     applyConfigToUI();
-    selectGameMode(currentGameMode);
+    drawWheel(currentAngle);
     renderHistory();
     updateStats();
 </script>
