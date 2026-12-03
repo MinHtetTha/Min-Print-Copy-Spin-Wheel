@@ -1,4 +1,4 @@
-const CACHE_NAME = "min-spin-v3";
+const CACHE_NAME = "min-spin-v5";
 const ASSETS = [
   "./",
   "./index.html",
