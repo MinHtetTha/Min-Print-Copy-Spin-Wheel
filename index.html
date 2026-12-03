@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Min print&copy - Spin & Win Pro</title>
+    <title>Min print&copy - Print & Win Arcade</title>
     <meta name="theme-color" content="#FF8C00">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
-    <meta name="apple-mobile-web-app-title" content="Min Spin">
+    <meta name="apple-mobile-web-app-title" content="Min Print Game">
     <link rel="apple-touch-icon" href="442.png">
     <link rel="manifest" href="manifest.json">
     <style>
@@ -17,7 +17,7 @@
             --primary-dark: #ea580c;
             --primary-soft: #fff7ed;
             --primary-border: #fed7aa;
-            --dark: #1e293b;
+            --dark: #0f172a;
             --surface: #ffffff;
             --bg: #fdf8f3;
             --text: #1e293b;
@@ -50,7 +50,7 @@
             align-items: center;
             gap: 12px;
             flex-wrap: wrap;
-            box-shadow: 0 4px 16px rgba(234, 88, 12, 0.22);
+            box-shadow: 0 4px 16px rgba(234, 88, 12, 0.24);
         }
 
         .brand {
@@ -71,14 +71,27 @@
         .brand h1 {
             font-size: 1.2rem;
             font-weight: 800;
-            letter-spacing: 0.2px;
         }
 
         .brand small {
             display: block;
             font-size: 0.75rem;
             opacity: 0.92;
-            font-weight: 500;
+        }
+
+        .cmyk-dots {
+            display: inline-flex;
+            gap: 4px;
+            margin-left: 6px;
+            vertical-align: middle;
+        }
+
+        .cmyk-dots i {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            border: 1px solid rgba(255,255,255,0.8);
         }
 
         .header-actions {
@@ -100,15 +113,11 @@
             transition: all 0.18s;
         }
 
-        .nav-btn:hover {
-            background: rgba(255,255,255,0.28);
-        }
-
+        .nav-btn:hover { background: rgba(255,255,255,0.28); }
         .nav-btn.active {
             background: #fff;
             color: var(--primary-dark);
             border-color: #fff;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
         }
 
         .install-btn {
@@ -124,7 +133,7 @@
         }
 
         .main-container {
-            max-width: 1160px;
+            max-width: 1180px;
             width: 100%;
             margin: 20px auto;
             padding: 0 16px 40px;
@@ -134,7 +143,7 @@
             display: grid;
             grid-template-columns: repeat(3, 1fr);
             gap: 14px;
-            margin-bottom: 20px;
+            margin-bottom: 18px;
         }
 
         .stat-box {
@@ -143,7 +152,6 @@
             border-left: 4px solid var(--primary);
             border-radius: 14px;
             padding: 14px 16px;
-            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
         }
 
         .stat-box span {
@@ -161,9 +169,48 @@
             display: block;
         }
 
-        .spin-grid {
+        .game-switcher {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 18px;
+            flex-wrap: wrap;
+        }
+
+        .game-mode-btn {
+            flex: 1;
+            min-width: 180px;
+            background: var(--surface);
+            border: 1.5px solid var(--border);
+            color: var(--dark);
+            padding: 12px 14px;
+            border-radius: 14px;
+            cursor: pointer;
+            font-weight: 800;
+            font-size: 0.9rem;
+            text-align: center;
+            transition: all 0.18s;
+        }
+
+        .game-mode-btn small {
+            display: block;
+            font-size: 0.74rem;
+            font-weight: 600;
+            color: var(--muted);
+            margin-top: 2px;
+        }
+
+        .game-mode-btn.active {
+            background: var(--primary-soft);
+            border-color: var(--primary-dark);
+            color: var(--primary-dark);
+            box-shadow: 0 4px 12px rgba(234, 88, 12, 0.14);
+        }
+
+        .game-mode-btn.active small { color: var(--primary-dark); }
+
+        .play-grid {
             display: grid;
-            grid-template-columns: 1.08fr 0.92fr;
+            grid-template-columns: 1.12fr 0.88fr;
             gap: 22px;
             align-items: start;
         }
@@ -183,93 +230,212 @@
             box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);
         }
 
-        .wheel-stage {
+        .stage-center {
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            padding: 12px 0 8px;
-            position: relative;
+            padding: 8px 0;
         }
 
-        .pointer {
-            width: 0;
-            height: 0;
-            border-left: 17px solid transparent;
-            border-right: 17px solid transparent;
-            border-top: 32px solid var(--primary-dark);
-            filter: drop-shadow(0 3px 5px rgba(234, 88, 12, 0.35));
-            margin-bottom: -11px;
-            z-index: 5;
-        }
-
-        .wheel-wrap {
-            position: relative;
-            width: 340px;
-            max-width: 100%;
-            height: 340px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        canvas#wheelCanvas {
+        /* 1. Print Head Stop Arcade */
+        .printer-deck {
             width: 100%;
-            height: 100%;
-            border-radius: 50%;
-            box-shadow: 0 12px 28px rgba(234, 88, 12, 0.16);
-            border: 6px solid var(--primary);
+            max-width: 410px;
+            background: var(--dark);
+            color: #fff;
+            border-radius: 20px;
+            padding: 18px 16px;
+            border: 3px solid var(--primary);
+            box-shadow: 0 12px 26px rgba(15, 23, 42, 0.22);
         }
 
-        .wheel-center-logo {
+        .printer-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.78rem;
+            color: #fdba74;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .print-slot {
+            position: relative;
+            width: 100%;
+            height: 48px;
+            background: #1e293b;
+            border-radius: 12px;
+            border: 2px solid #334155;
+            overflow: hidden;
+        }
+
+        .print-target-zone {
             position: absolute;
-            width: 58px;
-            height: 58px;
-            border-radius: 50%;
-            background: #fff;
-            border: 3px solid var(--primary-dark);
+            top: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, #FF8C00, #ea580c);
+            box-shadow: 0 0 16px rgba(255, 140, 0, 0.65);
             display: flex;
             align-items: center;
             justify-content: center;
-            overflow: hidden;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
-            pointer-events: none;
-            font-weight: 800;
             font-size: 0.72rem;
+            font-weight: 800;
+            color: #fff;
+            letter-spacing: 0.5px;
+        }
+
+        .print-head-cursor {
+            position: absolute;
+            top: -3px;
+            bottom: -3px;
+            width: 10px;
+            background: #ffffff;
+            border-radius: 4px;
+            box-shadow: 0 0 10px #fff;
+            transform: translateX(-50%);
+        }
+
+        .printer-hint {
+            margin-top: 10px;
+            text-align: center;
+            font-size: 0.8rem;
+            color: #cbd5e1;
+        }
+
+        /* 2. Paper Stack Pick */
+        .paper-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            width: 100%;
+            margin-top: 8px;
+        }
+
+        .paper-sheet {
+            background: #fff;
+            border: 2px solid var(--primary);
+            border-radius: 14px;
+            padding: 14px 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.16s, box-shadow 0.16s;
+            min-height: 112px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            box-shadow: 3px 4px 0 #fed7aa;
+        }
+
+        .paper-sheet:hover:not(.picked):not(.peeked) {
+            transform: translateY(-4px);
+            box-shadow: 4px 7px 14px rgba(234, 88, 12, 0.22);
+        }
+
+        .paper-sheet.picked {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: #fff;
+            border-color: var(--primary-dark);
+            box-shadow: 0 6px 14px rgba(234, 88, 12, 0.28);
+        }
+
+        .paper-sheet.peeked {
+            background: #f8fafc;
+            border-color: #cbd5e1;
+            color: var(--muted);
+            box-shadow: none;
+            opacity: 0.85;
+        }
+
+        .sheet-code {
+            font-size: 0.72rem;
+            font-weight: 800;
+            padding: 2px 7px;
+            border-radius: 999px;
+            background: var(--primary-soft);
             color: var(--primary-dark);
         }
 
-        .wheel-center-logo img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
+        .paper-sheet.picked .sheet-code {
+            background: rgba(255,255,255,0.22);
+            color: #fff;
         }
 
-        .spin-btn {
-            margin-top: 20px;
+        .sheet-title {
+            font-size: 0.84rem;
+            font-weight: 800;
+        }
+
+        /* 3. CMYK Scratch Card */
+        .cmyk-card-stage {
+            position: relative;
+            width: 320px;
+            max-width: 100%;
+            height: 185px;
+            border-radius: 18px;
+            overflow: hidden;
+            border: 3px solid var(--primary);
+            background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 24px rgba(234, 88, 12, 0.14);
+        }
+
+        .cmyk-underlay {
+            text-align: center;
+            padding: 14px;
+            z-index: 1;
+        }
+
+        .cmyk-underlay small {
+            font-size: 0.76rem;
+            color: var(--muted);
+            font-weight: 800;
+            letter-spacing: 0.5px;
+        }
+
+        .cmyk-underlay .cmyk-prize {
+            font-size: 1.45rem;
+            font-weight: 900;
+            color: var(--primary-dark);
+            margin-top: 4px;
+        }
+
+        canvas#cmykScratchCanvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+            touch-action: none;
+            cursor: crosshair;
+        }
+
+        .action-btn {
+            margin-top: 18px;
             background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
             color: #fff;
             border: none;
-            padding: 14px 32px;
+            padding: 13px 28px;
             border-radius: 14px;
-            font-size: 1.05rem;
+            font-size: 1rem;
             font-weight: 800;
             cursor: pointer;
             width: 100%;
             max-width: 340px;
-            box-shadow: 0 6px 16px rgba(234, 88, 12, 0.28);
-            transition: transform 0.12s, box-shadow 0.2s;
+            box-shadow: 0 6px 16px rgba(234, 88, 12, 0.25);
         }
 
-        .spin-btn:hover:not(:disabled) {
-            box-shadow: 0 8px 20px rgba(234, 88, 12, 0.36);
+        .action-btn.stop-mode {
+            background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+            box-shadow: 0 6px 16px rgba(220, 38, 38, 0.35);
         }
 
-        .spin-btn:active:not(:disabled) {
-            transform: scale(0.98);
-        }
-
-        .spin-btn:disabled {
+        .action-btn:disabled {
             background: #cbd5e1;
             box-shadow: none;
             cursor: not-allowed;
@@ -282,10 +448,7 @@
             color: var(--dark);
         }
 
-        .form-group {
-            margin-bottom: 12px;
-        }
-
+        .form-group { margin-bottom: 12px; }
         .form-row-2 {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -310,9 +473,7 @@
             background: #fff;
         }
 
-        input:focus, select:focus {
-            border-color: var(--primary);
-        }
+        input:focus, select:focus { border-color: var(--primary); }
 
         .toggle-item {
             display: flex;
@@ -326,17 +487,8 @@
             gap: 12px;
         }
 
-        .toggle-text b {
-            display: block;
-            font-size: 0.9rem;
-            color: var(--dark);
-        }
-
-        .toggle-text small {
-            font-size: 0.78rem;
-            color: var(--muted);
-        }
-
+        .toggle-text b { display: block; font-size: 0.9rem; color: var(--dark); }
+        .toggle-text small { font-size: 0.78rem; color: var(--muted); }
         .toggle-item input[type="checkbox"] {
             width: 20px;
             height: 20px;
@@ -347,7 +499,7 @@
 
         .history-list {
             margin-top: 12px;
-            max-height: 290px;
+            max-height: 280px;
             overflow-y: auto;
         }
 
@@ -361,9 +513,7 @@
             gap: 10px;
         }
 
-        .history-item:last-child {
-            border-bottom: none;
-        }
+        .history-item:last-child { border-bottom: none; }
 
         .prize-tag {
             background: var(--primary-soft);
@@ -374,6 +524,17 @@
             font-weight: 700;
             font-size: 0.78rem;
             white-space: nowrap;
+        }
+
+        .mode-chip {
+            display: inline-block;
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            background: var(--primary-soft);
+            padding: 1px 6px;
+            border-radius: 5px;
+            margin-left: 4px;
         }
 
         .coupon-code {
@@ -397,15 +558,8 @@
             margin-top: 4px;
         }
 
-        .claim-btn.active-coupon {
-            background: #dcfce7;
-            color: #15803d;
-        }
-
-        .claim-btn.used-coupon {
-            background: #f1f5f9;
-            color: var(--muted);
-        }
+        .claim-btn.active-coupon { background: #dcfce7; color: #15803d; }
+        .claim-btn.used-coupon { background: #f1f5f9; color: var(--muted); }
 
         .btn-secondary {
             background: #f1f5f9;
@@ -470,9 +624,7 @@
             border-radius: 8px;
         }
 
-        .hidden {
-            display: none !important;
-        }
+        .hidden { display: none !important; }
 
         .modal-backdrop {
             display: none;
@@ -508,11 +660,7 @@
             border: 1.5px dashed var(--primary);
         }
 
-        .modal-actions {
-            display: flex;
-            gap: 8px;
-            margin-top: 14px;
-        }
+        .modal-actions { display: flex; gap: 8px; margin-top: 14px; }
 
         #confettiCanvas {
             position: fixed;
@@ -534,16 +682,13 @@
             border-radius: 10px;
             font-size: 0.88rem;
             font-weight: 600;
-            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
             opacity: 0;
             pointer-events: none;
             transition: opacity 0.25s;
             z-index: 2000;
         }
 
-        .toast.show {
-            opacity: 1;
-        }
+        .toast.show { opacity: 1; }
 
         @media print {
             body * { visibility: hidden; }
@@ -553,15 +698,9 @@
         }
 
         @media (max-width: 900px) {
-            .stats-strip, .spin-grid, .settings-grid {
-                grid-template-columns: 1fr;
-            }
-            .form-row-2 {
-                grid-template-columns: 1fr;
-            }
-            .prize-row {
-                grid-template-columns: 1fr 1fr;
-            }
+            .stats-strip, .play-grid, .settings-grid { grid-template-columns: 1fr; }
+            .form-row-2, .paper-grid { grid-template-columns: 1fr 1fr; }
+            .prize-row { grid-template-columns: 1fr 1fr; }
         }
     </style>
 </head>
@@ -571,22 +710,29 @@
     <div class="brand">
         <img src="442.png" alt="Logo" class="brand-logo" onerror="this.style.display='none'">
         <div>
-            <h1 id="headerTitle">Min print&copy — Spin & Win</h1>
-            <small>Customer Rewards & Instant Discount Wheel</small>
+            <h1 id="headerTitle">
+                Min print&copy — Print & Win
+                <span class="cmyk-dots" title="CMYK">
+                    <i style="background:#06b6d4;"></i>
+                    <i style="background:#ec4899;"></i>
+                    <i style="background:#facc15;"></i>
+                    <i style="background:#0f172a;"></i>
+                </span>
+            </h1>
+            <small>Print Head Stop • Paper Stack Pick • CMYK Scratch</small>
         </div>
     </div>
     <div class="header-actions">
         <button class="install-btn" id="btnInstall" onclick="installPWA()">Install App</button>
-        <button class="nav-btn active" id="tabSpin" onclick="switchView('spin')">ကံစမ်းမဲလှည့်ရန်</button>
+        <button class="nav-btn active" id="tabPlay" onclick="switchView('play')">ဂိမ်းကစားရန်</button>
         <button class="nav-btn" id="tabSettings" onclick="switchView('settings')">ဆုမဲဆက်တင်</button>
     </div>
 </header>
 
 <div class="main-container">
-    <!-- TODAY STATS -->
     <div class="stats-strip">
         <div class="stat-box">
-            <span>ဒီနေ့ လှည့်ခဲ့သည့်အကြိမ်</span>
+            <span>ဒီနေ့ Print ဂိမ်းကစားခဲ့သည့်အကြိမ်</span>
             <strong id="statTodaySpins">0</strong>
         </div>
         <div class="stat-box">
@@ -599,78 +745,137 @@
         </div>
     </div>
 
-    <!-- SPIN VIEW -->
-    <div id="spinView" class="spin-grid">
-        <div class="card wheel-stage">
-            <div class="pointer"></div>
-            <div class="wheel-wrap">
-                <canvas id="wheelCanvas" width="340" height="340"></canvas>
-                <div class="wheel-center-logo" id="wheelCenterLogo">
-                    <img src="442.png" alt="MIN" onerror="this.parentElement.innerText='MIN'">
-                </div>
-            </div>
-            <button class="spin-btn" id="spinBtn" onclick="startSpin()">စက်ဝိုင်းလှည့်မည် (SPIN)</button>
+    <!-- PLAY VIEW -->
+    <div id="playView">
+        <div class="game-switcher">
+            <button class="game-mode-btn active" id="modePrintStopBtn" onclick="selectGameMode('printstop')">
+                🖨️ Print Head Stop
+                <small>Ink Zone ထဲ Print Head ရပ်ဖမ်းဂိမ်း</small>
+            </button>
+            <button class="game-mode-btn" id="modePaperStackBtn" onclick="selectGameMode('paperstack')">
+                📄 Paper Stack Pick
+                <small>စာရွက်အထပ်ထဲမှ ဆုမဲရွေးဂိမ်း</small>
+            </button>
+            <button class="game-mode-btn" id="modeCmykBtn" onclick="selectGameMode('cmyk')">
+                🎨 CMYK Scratch
+                <small>CMYK ခြစ်မဲ ခြစ်ပြီး ဖော်ရန်</small>
+            </button>
         </div>
 
-        <div class="card">
-            <h2 class="section-title">ဝယ်ယူသူ အချက်အလက်</h2>
-            <div class="form-group">
-                <label id="voucherLabel">ဘောင်ချာ / အော်ဒါ နံပါတ် (Optional)</label>
-                <input type="text" id="voucherNo" placeholder="ဥပမာ - V-0045">
-            </div>
-            <div class="form-group">
-                <label>Customer အမည် သို့မဟုတ် ဖုန်းနံပါတ်</label>
-                <input type="text" id="custInfo" placeholder="ဥပမာ - မသီတာ / 09xxxxxxxxx">
+        <div class="play-grid">
+            <!-- 1. Print Head Stop Game -->
+            <div class="card stage-center" id="stagePrintStop">
+                <div class="printer-deck">
+                    <div class="printer-top">
+                        <span>🖨️ LASER / INKJET CARRIAGE</span>
+                        <span id="printerStatusText">STANDBY</span>
+                    </div>
+                    <div class="print-slot">
+                        <div class="print-target-zone" id="printTargetZone" style="left: 36%; width: 28%;">INK ZONE</div>
+                        <div class="print-head-cursor" id="printHeadCursor" style="left: 0%;"></div>
+                    </div>
+                    <div class="printer-hint">
+                        Print Head လိမ္မော်ရောင် <b>INK ZONE</b> ထဲ ဖြတ်ချိန် <b>STOP PRINT!</b> နှိပ်ပါ။
+                    </div>
+                </div>
+                <button class="action-btn" id="printStopBtn" onclick="togglePrintStopGame()">START PRINT HEAD</button>
             </div>
 
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-top:18px;">
-                <h2 class="section-title" style="margin-bottom:0;">လှည့်ခဲ့သော မှတ်တမ်း</h2>
-                <button class="btn-secondary" onclick="clearHistory()">မှတ်တမ်းရှင်းရန်</button>
+            <!-- 2. Paper Stack Pick Game -->
+            <div class="card stage-center hidden" id="stagePaperStack">
+                <h2 class="section-title" style="margin-bottom:4px;">စာရွက်အထပ်ထဲမှ (၁) ရွက် ရွေးပါ</h2>
+                <p style="font-size:0.82rem; color:var(--muted); margin-bottom:8px;">
+                    ရွေးလိုက်တဲ့ စာရွက်ရဲ့ လျှော့ဈေး / လက်ဆောင်ကို ရရှိမည်ဖြစ်ပြီး ကျန်ရွက်များကိုလည်း ပြပေးပါမည်။
+                </p>
+                <div class="paper-grid" id="paperStackGrid"></div>
+                <button class="action-btn" id="resetPaperStackBtn" onclick="initPaperStack()">စာရွက်အထပ်အသစ် ပြန်စီမည်</button>
             </div>
-            <div class="history-list" id="historyList"></div>
+
+            <!-- 3. CMYK Scratch Game -->
+            <div class="card stage-center hidden" id="stageCmyk">
+                <h2 class="section-title" style="margin-bottom:4px;">CMYK ခြစ်မဲကို ခြစ်ယူပါ</h2>
+                <p style="font-size:0.82rem; color:var(--muted); margin-bottom:12px;">
+                    CMYK Ink Coating ကို လက် သို့မဟုတ် Mouse ဖြင့် ခြစ်ပြီး အောက်က ဆုမဲကို ဖော်ပါ။
+                </p>
+                <div class="cmyk-card-stage">
+                    <div class="cmyk-underlay">
+                        <small>MIN PRINT&copy REWARD</small>
+                        <div class="cmyk-prize" id="cmykPrizeText">5% OFF</div>
+                    </div>
+                    <canvas id="cmykScratchCanvas" width="320" height="185"></canvas>
+                </div>
+                <button class="action-btn" id="newCmykBtn" onclick="setupCmykScratch()">ခြစ်မဲအသစ် ထုတ်မည်</button>
+            </div>
+
+            <!-- Right Customer & History -->
+            <div class="card">
+                <h2 class="section-title">ဝယ်ယူသူ အချက်အလက်</h2>
+                <div class="form-group">
+                    <label id="voucherLabel">ဘောင်ချာ / အော်ဒါ နံပါတ် (Optional)</label>
+                    <input type="text" id="voucherNo" placeholder="ဥပမာ - P-0045">
+                </div>
+                <div class="form-group">
+                    <label>Customer အမည် သို့မဟုတ် ဖုန်းနံပါတ်</label>
+                    <input type="text" id="custInfo" placeholder="ဥပမာ - မသီတာ / 09xxxxxxxxx">
+                </div>
+
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-top:18px;">
+                    <h2 class="section-title" style="margin-bottom:0;">ကစားခဲ့သော မှတ်တမ်း</h2>
+                    <button class="btn-secondary" onclick="clearHistory()">မှတ်တမ်းရှင်းရန်</button>
+                </div>
+                <div class="history-list" id="historyList"></div>
+            </div>
         </div>
     </div>
 
     <!-- SETTINGS VIEW -->
     <div id="settingsView" class="hidden">
         <div class="settings-grid">
-            <!-- Left: Function & Sound Controls -->
             <div class="card">
-                <h2 class="section-title">Function & အသံ ဆက်တင်များ</h2>
+                <h2 class="section-title">Print Game & Function ဆက်တင်များ</h2>
 
                 <div class="form-group">
                     <label>ဆိုင်အမည် / Header စာသား</label>
-                    <input type="text" id="cfgShopName" placeholder="Min print&copy — Spin & Win">
+                    <input type="text" id="cfgShopName" placeholder="Min print&copy — Print & Win">
+                </div>
+
+                <div class="form-group">
+                    <label>မူလ ဂိမ်းပုံစံ (Default Game)</label>
+                    <select id="cfgDefaultGame">
+                        <option value="printstop">Print Head Stop (အချိန်ကိုက် Print ရပ်တန့်ဂိမ်း)</option>
+                        <option value="paperstack">Paper Stack Pick (စာရွက်အထပ် ရွေးဂိမ်း)</option>
+                        <option value="cmyk">CMYK Scratch (CMYK ခြစ်မဲဂိမ်း)</option>
+                    </select>
                 </div>
 
                 <div class="form-row-2">
                     <div class="form-group">
-                        <label>လှည့်ချိန် (စက္ကန့်)</label>
-                        <input type="number" id="cfgDuration" min="1.5" max="10" step="0.5" value="3.8">
+                        <label>Print Head အမြန်နှုန်း (1 - 10)</label>
+                        <input type="number" id="cfgHeadSpeed" min="1" max="10" step="1" value="5">
                     </div>
                     <div class="form-group">
-                        <label>အပိုလှည့်ပတ်အရေအတွက်</label>
-                        <input type="number" id="cfgExtraSpins" min="2" max="15" step="1" value="6">
+                        <label>INK ZONE အကျယ် % (15 - 50)</label>
+                        <input type="number" id="cfgZoneWidth" min="15" max="50" step="5" value="28">
                     </div>
                 </div>
 
                 <div class="form-group">
-                    <label>Customer တစ်ဦး တစ်နေ့ လှည့်ခွင့်အများဆုံး (0 = အကန့်အသတ်မရှိ)</label>
+                    <label>Customer တစ်ဦး တစ်နေ့ ကစားခွင့်အများဆုံး (0 = အကန့်အသတ်မရှိ)</label>
                     <input type="number" id="cfgDailyLimit" min="0" max="50" step="1" value="0">
                 </div>
 
                 <div class="toggle-item">
                     <div class="toggle-text">
                         <b>နောက်ခံအသံ & Sound Effects</b>
-                        <small>လှည့်နေစဉ် Tick အသံနှင့် ဆုထွက်ချိန် အသံဖွင့်မည်</small>
+                        <small>Print Head ပြေးနေစဉ်နှင့် ဆုထွက်ချိန် အသံဖွင့်မည်</small>
                     </div>
                     <input type="checkbox" id="cfgSound">
                 </div>
 
                 <div class="toggle-item">
                     <div class="toggle-text">
-                        <b>1 Order / 1 Spin ထိန်းချုပ်မှု</b>
-                        <small>ဘောင်ချာနံပါတ်တူ ထပ်လှည့်ခွင့် မပေးပါ</small>
+                        <b>1 Order / 1 Play ထိန်းချုပ်မှု</b>
+                        <small>ဘောင်ချာနံပါတ်တူ ထပ်ကစားခွင့် မပေးပါ</small>
                     </div>
                     <input type="checkbox" id="cfgLockVoucher">
                 </div>
@@ -678,14 +883,14 @@
                 <div class="toggle-item">
                     <div class="toggle-text">
                         <b>ဘောင်ချာနံပါတ် မဖြစ်မနေထည့်ရန်</b>
-                        <small>ဘောင်ချာနံပါတ် မထည့်ဘဲ လှည့်ခွင့်မပေးပါ</small>
+                        <small>ဘောင်ချာနံပါတ် မထည့်ဘဲ ကစားခွင့်မပေးပါ</small>
                     </div>
                     <input type="checkbox" id="cfgRequireVoucher">
                 </div>
 
                 <div class="toggle-item">
                     <div class="toggle-text">
-                        <b>လှည့်ပြီးနောက် Input များ ရှင်းရန်</b>
+                        <b>ကစားပြီးနောက် Input များ ရှင်းရန်</b>
                         <small>ဘောင်ချာနှင့် Customer အချက်အလက်ကို အလိုအလျောက် ရှင်းမည်</small>
                     </div>
                     <input type="checkbox" id="cfgAutoClear">
@@ -707,11 +912,10 @@
                 </div>
             </div>
 
-            <!-- Right: Prizes & Probabilities -->
             <div class="card">
                 <h2 class="section-title">ဆုမဲ / လျှော့ဈေး အကွက်များ</h2>
                 <p style="font-size:0.83rem; color:var(--muted); margin-bottom:14px;">
-                    "ထွက်နှုန်း (Weight)" များလေ ဆုမဲထွက်နိုင်ခြေ (%) ပိုများလေ ဖြစ်ပါသည်။
+                    Print ဂိမ်းအားလုံးအတွက် လျှော့ဈေး / Free Print ဆုမဲနှင့် ထွက်နှုန်း (%) ကို ဤနေရာမှ ချိန်ညှိနိုင်ပါသည်။
                 </p>
                 <div id="prizeEditorList"></div>
                 <div style="display:flex; gap:10px; margin-top:14px; flex-wrap:wrap;">
@@ -738,7 +942,7 @@
             <button class="btn-secondary" style="flex:1;" onclick="copyCoupon()">Copy Code</button>
             <button class="btn-secondary" style="flex:1;" onclick="window.print()">Print</button>
         </div>
-        <button class="spin-btn" style="margin-top:10px; padding:11px 20px;" onclick="closeModal()">အိုကေ (ဆက်လက်အသုံးပြုမည်)</button>
+        <button class="action-btn" style="margin-top:10px; padding:11px 20px;" onclick="closeModal()">အိုကေ (ဆက်လက်အသုံးပြုမည်)</button>
     </div>
 </div>
 
@@ -767,10 +971,20 @@
 
     const orangePalette = ["#FF8C00", "#ea580c", "#1e293b", "#f59e0b", "#059669", "#d97706"];
 
+    const paperTypes = [
+        { code: "A4", name: "A4 Copy Sheet" },
+        { code: "A3", name: "A3 Poster Sheet" },
+        { code: "PHOTO", name: "Glossy Photo" },
+        { code: "ID", name: "ID Card Sheet" },
+        { code: "FLYER", name: "Promo Flyer" },
+        { code: "BIND", name: "Binding Cover" }
+    ];
+
     const defaultConfig = {
-        shopName: "Min print&copy — Spin & Win",
-        durationSec: 3.8,
-        extraSpins: 6,
+        shopName: "Min print&copy — Print & Win",
+        defaultGame: "printstop",
+        headSpeed: 5,
+        zoneWidth: 28,
         dailyLimit: 0,
         soundEnabled: true,
         lockVoucher: true,
@@ -779,18 +993,20 @@
     };
 
     const defaultPrizes = [
-        { label: "5% OFF", weight: 30, color: "#FF8C00" },
+        { label: "5% OFF Print", weight: 30, color: "#FF8C00" },
         { label: "500 KS OFF", weight: 25, color: "#1e293b" },
-        { label: "10% OFF", weight: 15, color: "#ea580c" },
-        { label: "A4 Print Free (3p)", weight: 10, color: "#059669" },
+        { label: "Free 3x A4 Print", weight: 15, color: "#ea580c" },
+        { label: "10% OFF Copy", weight: 12, color: "#059669" },
         { label: "1,000 KS OFF", weight: 8, color: "#d97706" },
-        { label: "ကံထပ်စမ်းပါ", weight: 35, color: "#64748b" }
+        { label: "Paper Jam (ထပ်စမ်းပါ)", weight: 35, color: "#64748b" }
     ];
 
-    let config = { ...defaultConfig, ...(JSON.parse(localStorage.getItem("min_spin_config")) || {}) };
-    let prizes = JSON.parse(localStorage.getItem("min_spin_prizes")) || JSON.parse(JSON.stringify(defaultPrizes));
-    let spinHistory = JSON.parse(localStorage.getItem("min_spin_history")) || [];
-    let usedVouchers = JSON.parse(localStorage.getItem("min_spin_vouchers")) || [];
+    let config = { ...defaultConfig, ...(JSON.parse(localStorage.getItem("min_print_game_config")) || {}) };
+    let prizes = JSON.parse(localStorage.getItem("min_print_game_prizes")) || JSON.parse(JSON.stringify(defaultPrizes));
+    let spinHistory = JSON.parse(localStorage.getItem("min_print_game_history")) || [];
+    let usedVouchers = JSON.parse(localStorage.getItem("min_print_game_vouchers")) || [];
+
+    let currentGameMode = config.defaultGame || "printstop";
 
     let audioCtx = null;
     function getAudioCtx() {
@@ -804,20 +1020,20 @@
         return audioCtx;
     }
 
-    function playTickSound() {
+    function playTickSound(freq = 820) {
         if (!config.soundEnabled) return;
         const ctxAudio = getAudioCtx();
         if (!ctxAudio) return;
         const osc = ctxAudio.createOscillator();
         const gain = ctxAudio.createGain();
         osc.type = "triangle";
-        osc.frequency.setValueAtTime(820, ctxAudio.currentTime);
-        gain.gain.setValueAtTime(0.08, ctxAudio.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, ctxAudio.currentTime + 0.045);
+        osc.frequency.setValueAtTime(freq, ctxAudio.currentTime);
+        gain.gain.setValueAtTime(0.07, ctxAudio.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctxAudio.currentTime + 0.04);
         osc.connect(gain);
         gain.connect(ctxAudio.destination);
         osc.start();
-        osc.stop(ctxAudio.currentTime + 0.05);
+        osc.stop(ctxAudio.currentTime + 0.045);
     }
 
     function playWinSound(isRetry) {
@@ -840,12 +1056,6 @@
         });
     }
 
-    const canvas = document.getElementById("wheelCanvas");
-    const ctx = canvas.getContext("2d");
-    let currentAngle = 0;
-    let isSpinning = false;
-    let lastTickSlice = -1;
-
     function getTodayKey() {
         return new Date().toLocaleDateString("en-CA");
     }
@@ -858,17 +1068,27 @@
     }
 
     function applyConfigToUI() {
-        document.getElementById("headerTitle").innerText = config.shopName;
+        document.getElementById("headerTitle").innerHTML = `
+            ${config.shopName}
+            <span class="cmyk-dots" title="CMYK">
+                <i style="background:#06b6d4;"></i>
+                <i style="background:#ec4899;"></i>
+                <i style="background:#facc15;"></i>
+                <i style="background:#0f172a;"></i>
+            </span>
+        `;
         document.getElementById("modalHeaderTitle").innerText = `${config.shopName} ရလဒ်`;
         document.getElementById("voucherLabel").innerText = config.requireVoucher
             ? "ဘောင်ချာ / အော်ဒါ နံပါတ် (မဖြစ်မနေထည့်ရန်)"
             : "ဘောင်ချာ / အော်ဒါ နံပါတ် (Optional)";
+        applyPrintZoneUI();
     }
 
     function populateSettingsForm() {
         document.getElementById("cfgShopName").value = config.shopName;
-        document.getElementById("cfgDuration").value = config.durationSec;
-        document.getElementById("cfgExtraSpins").value = config.extraSpins;
+        document.getElementById("cfgDefaultGame").value = config.defaultGame || "printstop";
+        document.getElementById("cfgHeadSpeed").value = config.headSpeed || 5;
+        document.getElementById("cfgZoneWidth").value = config.zoneWidth || 28;
         document.getElementById("cfgDailyLimit").value = config.dailyLimit || 0;
         document.getElementById("cfgSound").checked = !!config.soundEnabled;
         document.getElementById("cfgLockVoucher").checked = !!config.lockVoucher;
@@ -877,81 +1097,80 @@
     }
 
     function switchView(view) {
-        document.getElementById("spinView").classList.toggle("hidden", view !== "spin");
+        document.getElementById("playView").classList.toggle("hidden", view !== "play");
         document.getElementById("settingsView").classList.toggle("hidden", view !== "settings");
-        document.getElementById("tabSpin").classList.toggle("active", view === "spin");
+        document.getElementById("tabPlay").classList.toggle("active", view === "play");
         document.getElementById("tabSettings").classList.toggle("active", view === "settings");
         if (view === "settings") {
+            stopPrintHeadGame();
             populateSettingsForm();
             renderPrizeEditor();
-        }
-        if (view === "spin") {
+        } else {
             applyConfigToUI();
-            drawWheel(currentAngle);
+            selectGameMode(currentGameMode);
             updateStats();
         }
     }
 
-    function drawWheel(angleRad) {
-        const cx = canvas.width / 2;
-        const cy = canvas.height / 2;
-        const radius = cx - 4;
-        const count = prizes.length;
-        const sliceAngle = (Math.PI * 2) / count;
+    function selectGameMode(mode) {
+        stopPrintHeadGame();
+        currentGameMode = mode;
+        document.getElementById("modePrintStopBtn").classList.toggle("active", mode === "printstop");
+        document.getElementById("modePaperStackBtn").classList.toggle("active", mode === "paperstack");
+        document.getElementById("modeCmykBtn").classList.toggle("active", mode === "cmyk");
 
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        document.getElementById("stagePrintStop").classList.toggle("hidden", mode !== "printstop");
+        document.getElementById("stagePaperStack").classList.toggle("hidden", mode !== "paperstack");
+        document.getElementById("stageCmyk").classList.toggle("hidden", mode !== "cmyk");
 
-        for (let i = 0; i < count; i++) {
-            const start = angleRad + i * sliceAngle;
-            const end = start + sliceAngle;
+        if (mode === "printstop") applyPrintZoneUI();
+        if (mode === "paperstack") initPaperStack();
+        if (mode === "cmyk") setupCmykScratch();
+    }
 
-            ctx.beginPath();
-            ctx.moveTo(cx, cy);
-            ctx.arc(cx, cy, radius, start, end);
-            ctx.closePath();
-            ctx.fillStyle = prizes[i].color || "#FF8C00";
-            ctx.fill();
-            ctx.lineWidth = 2;
-            ctx.strokeStyle = "#ffffff";
-            ctx.stroke();
-
-            ctx.save();
-            ctx.translate(cx, cy);
-            ctx.rotate(start + sliceAngle / 2);
-            ctx.textAlign = "right";
-            ctx.fillStyle = "#ffffff";
-            ctx.font = "bold 14px sans-serif";
-            ctx.fillText(prizes[i].label, radius - 14, 5);
-            ctx.restore();
-        }
+    function isRetryLabel(label) {
+        return /ထပ်စမ်း|try again|no prize|jam/i.test(label);
     }
 
     function pickWeightedIndex() {
         const totalWeight = prizes.reduce((sum, p) => sum + Math.max(1, Number(p.weight) || 1), 0);
         let rand = Math.random() * totalWeight;
         for (let i = 0; i < prizes.length; i++) {
-            rand -= Math.max(1, Number(prizes[i].weight) || 1);
+            rand -= Math.max(1, Number(p.weight) || 1);
             if (rand <= 0) return i;
         }
         return 0;
     }
 
-    function startSpin() {
-        if (isSpinning || prizes.length < 2) return;
+    function pickWinningPrize() {
+        const winningPool = prizes.filter(p => !isRetryLabel(p.label));
+        const pool = winningPool.length ? winningPool : prizes;
+        const totalW = pool.reduce((sum, p) => sum + Math.max(1, Number(p.weight) || 1), 0);
+        let r = Math.random() * totalW;
+        for (const p of pool) {
+            r -= Math.max(1, Number(p.weight) || 1);
+            if (r <= 0) return p;
+        }
+        return pool[0];
+    }
 
+    function pickRetryPrize() {
+        const retryPool = prizes.filter(p => isRetryLabel(p.label));
+        return retryPool.length ? retryPool[0] : prizes[prizes.length - 1];
+    }
+
+    function canStartGame() {
         const vNo = document.getElementById("voucherNo").value.trim();
         const cust = document.getElementById("custInfo").value.trim();
 
         if (config.requireVoucher && !vNo) {
             alert("ကျေးဇူးပြု၍ ဘောင်ချာ / အော်ဒါ နံပါတ် ထည့်သွင်းပါ။");
-            return;
+            return false;
         }
-
         if (config.lockVoucher && vNo && usedVouchers.includes(vNo.toLowerCase())) {
-            alert(`ဘောင်ချာနံပါတ် "${vNo}" သည် ကံစမ်းမဲ လှည့်ပြီးသား ဖြစ်ပါသည်။`);
-            return;
+            alert(`ဘောင်ချာနံပါတ် "${vNo}" သည် ပြီးခဲ့ပြီးသား ဖြစ်ပါသည်။`);
+            return false;
         }
-
         const dailyLimit = Number(config.dailyLimit) || 0;
         if (dailyLimit > 0 && cust) {
             const todayKey = getTodayKey();
@@ -959,59 +1178,231 @@
                 h => h.dayKey === todayKey && h.customer.toLowerCase() === cust.toLowerCase()
             ).length;
             if (custTodayCount >= dailyLimit) {
-                alert(`"${cust}" အတွက် ဒီနေ့ လှည့်ခွင့် (${dailyLimit} ကြိမ်) ပြည့်သွားပါပြီ။`);
-                return;
+                alert(`"${cust}" အတွက် ဒီနေ့ ကစားခွင့် (${dailyLimit} ကြိမ်) ပြည့်သွားပါပြီ။`);
+                return false;
             }
         }
-
-        getAudioCtx();
-        isSpinning = true;
-        lastTickSlice = -1;
-        document.getElementById("spinBtn").disabled = true;
-
-        const targetIndex = pickWeightedIndex();
-        const count = prizes.length;
-        const sliceAngle = (Math.PI * 2) / count;
-
-        const targetSliceCenter = targetIndex * sliceAngle + sliceAngle / 2;
-        const desiredFinalMod = ((-Math.PI / 2 - targetSliceCenter) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
-        const currentMod = ((currentAngle) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
-        let delta = desiredFinalMod - currentMod;
-        if (delta < 0) delta += Math.PI * 2;
-
-        const spinsCount = Math.max(2, Math.min(15, Number(config.extraSpins) || 6));
-        const extraSpins = spinsCount * Math.PI * 2;
-        const startAngle = currentAngle;
-        const totalDelta = extraSpins + delta;
-        const duration = Math.max(1500, Math.min(10000, (Number(config.durationSec) || 3.8) * 1000));
-        const startTime = performance.now();
-
-        function animate(now) {
-            const elapsed = now - startTime;
-            const t = Math.min(1, elapsed / duration);
-            const easeOut = 1 - Math.pow(1 - t, 3);
-            currentAngle = startAngle + totalDelta * easeOut;
-
-            const currentSlice = Math.floor((currentAngle + Math.PI / 2) / sliceAngle);
-            if (currentSlice !== lastTickSlice) {
-                lastTickSlice = currentSlice;
-                playTickSound();
-            }
-
-            drawWheel(currentAngle);
-
-            if (t < 1) {
-                requestAnimationFrame(animate);
-            } else {
-                isSpinning = false;
-                document.getElementById("spinBtn").disabled = false;
-                finishSpin(prizes[targetIndex], vNo);
-            }
-        }
-
-        requestAnimationFrame(animate);
+        return true;
     }
 
+    // 1. PRINT HEAD STOP ARCADE
+    let headRunning = false;
+    let headPos = 0;
+    let headDir = 1;
+    let headRaf = null;
+    let lastHeadTick = 0;
+
+    function getZoneBounds() {
+        const widthPct = Math.max(15, Math.min(50, Number(config.zoneWidth) || 28));
+        const startPct = (100 - widthPct) / 2;
+        return { startPct, endPct: startPct + widthPct, widthPct };
+    }
+
+    function applyPrintZoneUI() {
+        const { startPct, widthPct } = getZoneBounds();
+        const zoneEl = document.getElementById("printTargetZone");
+        zoneEl.style.left = `${startPct}%`;
+        zoneEl.style.width = `${widthPct}%`;
+    }
+
+    function stopPrintHeadGame() {
+        headRunning = false;
+        if (headRaf) cancelAnimationFrame(headRaf);
+        headRaf = null;
+        const btn = document.getElementById("printStopBtn");
+        btn.classList.remove("stop-mode");
+        btn.innerText = "START PRINT HEAD";
+        document.getElementById("printerStatusText").innerText = "STANDBY";
+    }
+
+    function stepPrintHead() {
+        if (!headRunning) return;
+        const speedVal = Math.max(1, Math.min(10, Number(config.headSpeed) || 5));
+        const stepSize = 0.65 + speedVal * 0.35;
+
+        headPos += headDir * stepSize;
+        if (headPos >= 100) {
+            headPos = 100;
+            headDir = -1;
+        } else if (headPos <= 0) {
+            headPos = 0;
+            headDir = 1;
+        }
+
+        document.getElementById("printHeadCursor").style.left = `${headPos}%`;
+
+        const now = performance.now();
+        if (now - lastHeadTick > 110) {
+            lastHeadTick = now;
+            playTickSound(640 + Math.round(headPos * 4));
+        }
+
+        headRaf = requestAnimationFrame(stepPrintHead);
+    }
+
+    function togglePrintStopGame() {
+        if (!headRunning) {
+            if (!canStartGame()) return;
+            getAudioCtx();
+            headRunning = true;
+            headPos = 0;
+            headDir = 1;
+            const btn = document.getElementById("printStopBtn");
+            btn.classList.add("stop-mode");
+            btn.innerText = "STOP PRINT!";
+            document.getElementById("printerStatusText").innerText = "PRINTING...";
+            headRaf = requestAnimationFrame(stepPrintHead);
+        } else {
+            stopPrintHeadGame();
+            const { startPct, endPct } = getZoneBounds();
+            const hit = headPos >= startPct && headPos <= endPct;
+            const prize = hit ? pickWinningPrize() : pickRetryPrize();
+            recordWin(prize, hit ? "Print HIT" : "Print JAM");
+        }
+    }
+
+    // 2. PAPER STACK PICK
+    let stackPool = [];
+    let stackPicked = false;
+
+    function initPaperStack() {
+        stackPicked = false;
+        stackPool = paperTypes.map((pType) => ({
+            ...pType,
+            prize: prizes[pickWeightedIndex()]
+        }));
+
+        const grid = document.getElementById("paperStackGrid");
+        grid.innerHTML = stackPool.map((item, idx) => `
+            <div class="paper-sheet" id="psheet-${idx}" onclick="pickPaperSheet(${idx})">
+                <span class="sheet-code">${item.code}</span>
+                <div class="sheet-title">${item.name}</div>
+            </div>
+        `).join("");
+    }
+
+    function pickPaperSheet(idx) {
+        if (stackPicked) return;
+        if (!canStartGame()) return;
+
+        getAudioCtx();
+        playTickSound(760);
+        stackPicked = true;
+
+        const chosen = stackPool[idx];
+        stackPool.forEach((item, i) => {
+            const el = document.getElementById(`psheet-${i}`);
+            if (!el) return;
+            if (i === idx) {
+                el.classList.add("picked");
+                el.innerHTML = `<span class="sheet-code">${item.code}</span><div class="sheet-title">${item.prize.label}</div>`;
+            } else {
+                el.classList.add("peeked");
+                el.innerHTML = `<span class="sheet-code">${item.code}</span><div style="font-size:0.75rem; font-weight:700;">${item.prize.label}</div>`;
+            }
+        });
+
+        setTimeout(() => recordWin(chosen.prize, `Paper ${chosen.code}`), 320);
+    }
+
+    // 3. CMYK SCRATCH CARD
+    const cmykCanvas = document.getElementById("cmykScratchCanvas");
+    const cmykCtx = cmykCanvas.getContext("2d");
+    let cmykPrize = null;
+    let isCmykScratching = false;
+    let cmykRevealed = false;
+    let lastCmykSound = 0;
+
+    function setupCmykScratch() {
+        cmykRevealed = false;
+        isCmykScratching = false;
+        cmykPrize = prizes[pickWeightedIndex()];
+        document.getElementById("cmykPrizeText").innerText = cmykPrize.label;
+
+        cmykCtx.globalCompositeOperation = "source-over";
+        const grad = cmykCtx.createLinearGradient(0, 0, cmykCanvas.width, cmykCanvas.height);
+        grad.addColorStop(0, "#06b6d4");
+        grad.addColorStop(0.35, "#ec4899");
+        grad.addColorStop(0.7, "#f59e0b");
+        grad.addColorStop(1, "#1e293b");
+        cmykCtx.fillStyle = grad;
+        cmykCtx.fillRect(0, 0, cmykCanvas.width, cmykCanvas.height);
+
+        cmykCtx.fillStyle = "rgba(15, 23, 42, 0.72)";
+        cmykCtx.fillRect(24, 66, cmykCanvas.width - 48, 52);
+
+        cmykCtx.fillStyle = "#ffffff";
+        cmykCtx.font = "bold 15px sans-serif";
+        cmykCtx.textAlign = "center";
+        cmykCtx.fillText("🎨 SCRATCH CMYK INK HERE", cmykCanvas.width / 2, cmykCanvas.height / 2 + 5);
+    }
+
+    function getCmykPos(e) {
+        const rect = cmykCanvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        const scaleX = cmykCanvas.width / rect.width;
+        const scaleY = cmykCanvas.height / rect.height;
+        return {
+            x: (clientX - rect.left) * scaleX,
+            y: (clientY - rect.top) * scaleY
+        };
+    }
+
+    function checkCmykPercent() {
+        if (cmykRevealed) return;
+        const imgData = cmykCtx.getImageData(0, 0, cmykCanvas.width, cmykCanvas.height).data;
+        let cleared = 0;
+        let total = 0;
+        for (let i = 3; i < imgData.length; i += 16) {
+            total++;
+            if (imgData[i] < 128) cleared++;
+        }
+        if (cleared / total > 0.45) {
+            cmykRevealed = true;
+            cmykCtx.clearRect(0, 0, cmykCanvas.width, cmykCanvas.height);
+            recordWin(cmykPrize, "CMYK Scratch");
+        }
+    }
+
+    function handleCmykMove(e) {
+        if (!isCmykScratching || cmykRevealed) return;
+        e.preventDefault();
+        const pos = getCmykPos(e);
+        cmykCtx.globalCompositeOperation = "destination-out";
+        cmykCtx.beginPath();
+        cmykCtx.arc(pos.x, pos.y, 22, 0, Math.PI * 2);
+        cmykCtx.fill();
+
+        const now = performance.now();
+        if (now - lastCmykSound > 90) {
+            lastCmykSound = now;
+            playTickSound(920);
+        }
+        checkCmykPercent();
+    }
+
+    cmykCanvas.addEventListener("mousedown", (e) => {
+        if (cmykRevealed) return;
+        if (!canStartGame()) return;
+        getAudioCtx();
+        isCmykScratching = true;
+        handleCmykMove(e);
+    });
+    window.addEventListener("mouseup", () => { isCmykScratching = false; });
+    cmykCanvas.addEventListener("mousemove", handleCmykMove);
+
+    cmykCanvas.addEventListener("touchstart", (e) => {
+        if (cmykRevealed) return;
+        if (!canStartGame()) return;
+        getAudioCtx();
+        isCmykScratching = true;
+        handleCmykMove(e);
+    }, { passive: false });
+    window.addEventListener("touchend", () => { isCmykScratching = false; });
+    cmykCanvas.addEventListener("touchmove", handleCmykMove, { passive: false });
+
+    // COUPON, HISTORY & MODAL
     function generateCouponCode() {
         const num = Math.floor(1000 + Math.random() * 9000);
         return `MIN-${num}`;
@@ -1024,7 +1415,7 @@
         cCanvas.height = window.innerHeight;
         cCanvas.style.display = "block";
 
-        const colors = ["#FF8C00", "#ea580c", "#f59e0b", "#10b981", "#1e293b"];
+        const colors = ["#FF8C00", "#ea580c", "#06b6d4", "#ec4899", "#facc15"];
         const pieces = Array.from({ length: 85 }, () => ({
             x: Math.random() * cCanvas.width,
             y: -20 - Math.random() * 140,
@@ -1062,11 +1453,12 @@
         requestAnimationFrame(step);
     }
 
-    function finishSpin(prize, vNo) {
+    function recordWin(prize, gameLabel) {
+        const vNo = document.getElementById("voucherNo").value.trim();
         const cust = document.getElementById("custInfo").value.trim() || "General Customer";
         const timeStr = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
         const dayKey = getTodayKey();
-        const isRetry = /ထပ်စမ်း|try again|no prize/i.test(prize.label);
+        const isRetry = isRetryLabel(prize.label);
         const coupon = isRetry ? "-" : generateCouponCode();
 
         playWinSound(isRetry);
@@ -1074,12 +1466,13 @@
 
         if (config.lockVoucher && vNo && !usedVouchers.includes(vNo.toLowerCase())) {
             usedVouchers.push(vNo.toLowerCase());
-            localStorage.setItem("min_spin_vouchers", JSON.stringify(usedVouchers));
+            localStorage.setItem("min_print_game_vouchers", JSON.stringify(usedVouchers));
         }
 
         const record = {
             id: Date.now() + "_" + Math.random().toString(36).slice(2, 6),
             dayKey,
+            game: gameLabel,
             voucher: vNo || "-",
             customer: cust,
             prize: prize.label,
@@ -1089,11 +1482,11 @@
         };
         spinHistory.unshift(record);
         spinHistory = spinHistory.slice(0, 100);
-        localStorage.setItem("min_spin_history", JSON.stringify(spinHistory));
+        localStorage.setItem("min_print_game_history", JSON.stringify(spinHistory));
         renderHistory();
         updateStats();
 
-        document.getElementById("modalCust").innerText = `${cust}${vNo ? " (" + vNo + ")" : ""}`;
+        document.getElementById("modalCust").innerText = `${cust}${vNo ? " (" + vNo + ")" : ""} • ${gameLabel}`;
         document.getElementById("modalPrizeText").innerText = prize.label;
         document.getElementById("modalCouponCode").innerText = coupon;
         document.getElementById("resultModal").style.display = "flex";
@@ -1117,7 +1510,7 @@
 
     function toggleCouponUsed(id) {
         spinHistory = spinHistory.map(item => item.id === id ? { ...item, used: !item.used } : item);
-        localStorage.setItem("min_spin_history", JSON.stringify(spinHistory));
+        localStorage.setItem("min_print_game_history", JSON.stringify(spinHistory));
         renderHistory();
         updateStats();
     }
@@ -1136,7 +1529,7 @@
     function renderHistory() {
         const list = document.getElementById("historyList");
         if (!spinHistory.length) {
-            list.innerHTML = `<div style="text-align:center; color:var(--muted); padding:20px;">လှည့်ထားသော မှတ်တမ်း မရှိသေးပါ</div>`;
+            list.innerHTML = `<div style="text-align:center; color:var(--muted); padding:20px;">ကစားထားသော မှတ်တမ်း မရှိသေးပါ</div>`;
             return;
         }
         list.innerHTML = spinHistory.map(h => {
@@ -1144,7 +1537,7 @@
             return `
                 <div class="history-item">
                     <div>
-                        <b>${h.customer}</b>
+                        <b>${h.customer}</b> <span class="mode-chip">${h.game || "Print"}</span>
                         <div style="font-size:0.78rem; color:var(--muted);">Voucher: ${h.voucher} • ${h.time}</div>
                         ${hasCoupon ? `<span class="coupon-code">Code: ${h.coupon}</span>` : ""}
                     </div>
@@ -1164,11 +1557,11 @@
     }
 
     function clearHistory() {
-        if (confirm("လှည့်ထားသော မှတ်တမ်းများကို ဖျက်မှာ သေချာပါသလား?")) {
+        if (confirm("မှတ်တမ်းများကို ဖျက်မှာ သေချာပါသလား?")) {
             spinHistory = [];
             usedVouchers = [];
-            localStorage.removeItem("min_spin_history");
-            localStorage.removeItem("min_spin_vouchers");
+            localStorage.removeItem("min_print_game_history");
+            localStorage.removeItem("min_print_game_vouchers");
             renderHistory();
             updateStats();
         }
@@ -1195,7 +1588,7 @@
 
     function addPrizeRow() {
         const nextColor = orangePalette[prizes.length % orangePalette.length];
-        prizes.push({ label: "New Offer", weight: 10, color: nextColor });
+        prizes.push({ label: "Free 2x A4", weight: 10, color: nextColor });
         renderPrizeEditor();
     }
 
@@ -1212,8 +1605,9 @@
         const rawName = document.getElementById("cfgShopName").value.trim();
         config = {
             shopName: rawName || defaultConfig.shopName,
-            durationSec: Math.max(1.5, Math.min(10, parseFloat(document.getElementById("cfgDuration").value) || 3.8)),
-            extraSpins: Math.max(2, Math.min(15, parseInt(document.getElementById("cfgExtraSpins").value, 10) || 6)),
+            defaultGame: document.getElementById("cfgDefaultGame").value || "printstop",
+            headSpeed: Math.max(1, Math.min(10, parseInt(document.getElementById("cfgHeadSpeed").value, 10) || 5)),
+            zoneWidth: Math.max(15, Math.min(50, parseInt(document.getElementById("cfgZoneWidth").value, 10) || 28)),
             dailyLimit: Math.max(0, Math.min(50, parseInt(document.getElementById("cfgDailyLimit").value, 10) || 0)),
             soundEnabled: document.getElementById("cfgSound").checked,
             lockVoucher: document.getElementById("cfgLockVoucher").checked,
@@ -1222,15 +1616,14 @@
         };
 
         prizes = prizes.map(p => ({
-            label: (p.label || "").trim() || "Offer",
+            label: (p.label || "").trim() || "Print Offer",
             weight: Math.max(1, parseInt(p.weight, 10) || 1),
             color: p.color || "#FF8C00"
         }));
 
-        localStorage.setItem("min_spin_config", JSON.stringify(config));
-        localStorage.setItem("min_spin_prizes", JSON.stringify(prizes));
+        localStorage.setItem("min_print_game_config", JSON.stringify(config));
+        localStorage.setItem("min_print_game_prizes", JSON.stringify(prizes));
         applyConfigToUI();
-        drawWheel(currentAngle);
         showToast("ဆက်တင်အားလုံး သိမ်းဆည်းပြီးပါပြီ");
     }
 
@@ -1238,12 +1631,11 @@
         if (confirm("ဆက်တင်များအားလုံးကို မူလအတိုင်း ပြန်ထားမှာ သေချာပါသလား?")) {
             config = { ...defaultConfig };
             prizes = JSON.parse(JSON.stringify(defaultPrizes));
-            localStorage.setItem("min_spin_config", JSON.stringify(config));
-            localStorage.setItem("min_spin_prizes", JSON.stringify(prizes));
+            localStorage.setItem("min_print_game_config", JSON.stringify(config));
+            localStorage.setItem("min_print_game_prizes", JSON.stringify(prizes));
             populateSettingsForm();
             renderPrizeEditor();
             applyConfigToUI();
-            drawWheel(currentAngle);
             showToast("မူလဆက်တင်သို့ ပြန်ပြောင်းပြီးပါပြီ");
         }
     }
@@ -1254,7 +1646,7 @@
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
         a.href = url;
-        a.download = "min-spin-backup.json";
+        a.download = "min-print-game-backup.json";
         a.click();
         URL.revokeObjectURL(url);
     }
@@ -1271,17 +1663,17 @@
                 if (Array.isArray(data.spinHistory)) spinHistory = data.spinHistory;
                 if (Array.isArray(data.usedVouchers)) usedVouchers = data.usedVouchers;
 
-                localStorage.setItem("min_spin_config", JSON.stringify(config));
-                localStorage.setItem("min_spin_prizes", JSON.stringify(prizes));
-                localStorage.setItem("min_spin_history", JSON.stringify(spinHistory));
-                localStorage.setItem("min_spin_vouchers", JSON.stringify(usedVouchers));
+                localStorage.setItem("min_print_game_config", JSON.stringify(config));
+                localStorage.setItem("min_print_game_prizes", JSON.stringify(prizes));
+                localStorage.setItem("min_print_game_history", JSON.stringify(spinHistory));
+                localStorage.setItem("min_print_game_vouchers", JSON.stringify(usedVouchers));
 
                 populateSettingsForm();
                 renderPrizeEditor();
                 renderHistory();
                 updateStats();
                 applyConfigToUI();
-                drawWheel(currentAngle);
+                selectGameMode(config.defaultGame || "printstop");
                 showToast("Backup ပြန်ထည့်ပြီးပါပြီ");
             } catch {
                 alert("Backup ဖိုင်ပုံစံ မှားယွင်းနေပါသည်။");
@@ -1291,7 +1683,7 @@
     }
 
     applyConfigToUI();
-    drawWheel(currentAngle);
+    selectGameMode(currentGameMode);
     renderHistory();
     updateStats();
 </script>
