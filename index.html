@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Min print&copy - Pro Arcade & Win</title>
+    <title>Min print&copy - Game & Win Hub</title>
     <meta name="theme-color" content="#FF8C00">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
-    <meta name="apple-mobile-web-app-title" content="Min Arcade">
+    <meta name="apple-mobile-web-app-title" content="Min Game">
     <link rel="apple-touch-icon" href="442.png">
     <link rel="manifest" href="manifest.json">
     <style>
@@ -17,7 +17,7 @@
             --primary-dark: #ea580c;
             --primary-soft: #fff7ed;
             --primary-border: #fed7aa;
-            --dark: #0f172a;
+            --dark: #1e293b;
             --surface: #ffffff;
             --bg: #fdf8f3;
             --text: #1e293b;
@@ -50,7 +50,7 @@
             align-items: center;
             gap: 12px;
             flex-wrap: wrap;
-            box-shadow: 0 4px 16px rgba(234, 88, 12, 0.24);
+            box-shadow: 0 4px 16px rgba(234, 88, 12, 0.22);
         }
 
         .brand {
@@ -191,7 +191,9 @@
             box-shadow: 0 4px 12px rgba(234, 88, 12, 0.14);
         }
 
-        .game-mode-btn.active small { color: var(--primary-dark); }
+        .game-mode-btn.active small {
+            color: var(--primary-dark);
+        }
 
         .play-grid {
             display: grid;
@@ -215,6 +217,7 @@
             box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);
         }
 
+        /* 1. Wheel */
         .stage-center {
             display: flex;
             flex-direction: column;
@@ -223,65 +226,6 @@
             padding: 8px 0;
         }
 
-        /* 1. Stop-on-Target Arcade Meter */
-        .arcade-console {
-            width: 100%;
-            max-width: 400px;
-            background: var(--dark);
-            color: #fff;
-            border-radius: 20px;
-            padding: 20px 16px;
-            border: 3px solid var(--primary);
-            box-shadow: 0 12px 26px rgba(15, 23, 42, 0.22);
-        }
-
-        .arcade-top {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 0.78rem;
-            color: #fdba74;
-            font-weight: 700;
-            margin-bottom: 12px;
-        }
-
-        .meter-track {
-            position: relative;
-            width: 100%;
-            height: 44px;
-            background: #1e293b;
-            border-radius: 12px;
-            border: 2px solid #334155;
-            overflow: hidden;
-        }
-
-        .meter-zone {
-            position: absolute;
-            top: 0;
-            bottom: 0;
-            background: linear-gradient(90deg, #FF8C00, #ea580c);
-            box-shadow: 0 0 16px rgba(255, 140, 0, 0.65);
-        }
-
-        .meter-marker {
-            position: absolute;
-            top: -3px;
-            bottom: -3px;
-            width: 8px;
-            background: #ffffff;
-            border-radius: 4px;
-            box-shadow: 0 0 10px #fff;
-            transform: translateX(-50%);
-        }
-
-        .arcade-hint {
-            margin-top: 10px;
-            text-align: center;
-            font-size: 0.8rem;
-            color: #cbd5e1;
-        }
-
-        /* 2. Spin Wheel */
         .pointer {
             width: 0;
             height: 0;
@@ -295,9 +239,9 @@
 
         .wheel-wrap {
             position: relative;
-            width: 320px;
+            width: 330px;
             max-width: 100%;
-            height: 320px;
+            height: 330px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -313,8 +257,8 @@
 
         .wheel-center-logo {
             position: absolute;
-            width: 54px;
-            height: 54px;
+            width: 56px;
+            height: 56px;
             border-radius: 50%;
             background: #fff;
             border: 3px solid var(--primary-dark);
@@ -334,44 +278,104 @@
             object-fit: cover;
         }
 
-        /* 3. Flip Cards */
-        .cards-grid {
+        /* 2. Mystery Boxes */
+        .box-grid {
             display: grid;
-            grid-template-columns: repeat(2, 1fr);
+            grid-template-columns: repeat(3, 1fr);
             gap: 12px;
             width: 100%;
-            max-width: 360px;
             margin-top: 8px;
         }
 
-        .flip-card {
-            background: linear-gradient(145deg, var(--primary) 0%, var(--primary-dark) 100%);
-            color: #fff;
-            border: 2px solid #fff7ed;
+        .mystery-box {
+            background: linear-gradient(145deg, #fff7ed 0%, #ffedd5 100%);
+            border: 2px solid var(--primary);
             border-radius: 16px;
-            min-height: 116px;
-            padding: 14px 10px;
+            padding: 18px 10px;
+            text-align: center;
             cursor: pointer;
+            transition: transform 0.16s, box-shadow 0.16s;
+            min-height: 112px;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            text-align: center;
-            box-shadow: 0 6px 14px rgba(234, 88, 12, 0.2);
-            transition: transform 0.16s;
+            gap: 6px;
         }
 
-        .flip-card:hover:not(.flipped) { transform: translateY(-3px); }
-        .flip-card.flipped {
-            background: var(--primary-soft);
-            color: var(--primary-dark);
-            border-color: var(--primary);
+        .mystery-box:hover:not(.opened):not(.disabled-box) {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 18px rgba(234, 88, 12, 0.2);
         }
-        .flip-card.dimmed {
-            background: #f1f5f9;
-            color: var(--muted);
+
+        .mystery-box.opened {
+            background: var(--primary-dark);
+            color: #fff;
+            border-color: var(--primary-dark);
+            transform: scale(1.02);
+        }
+
+        .mystery-box.peeked {
+            background: #f8fafc;
             border-color: #cbd5e1;
+            color: var(--muted);
             opacity: 0.85;
+        }
+
+        .box-icon {
+            font-size: 1.6rem;
+            font-weight: 800;
+        }
+
+        .box-label {
+            font-size: 0.85rem;
+            font-weight: 800;
+        }
+
+        /* 3. Scratch Card */
+        .scratch-stage {
+            position: relative;
+            width: 320px;
+            max-width: 100%;
+            height: 185px;
+            border-radius: 18px;
+            overflow: hidden;
+            border: 3px solid var(--primary);
+            background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 24px rgba(234, 88, 12, 0.14);
+        }
+
+        .scratch-underlay {
+            text-align: center;
+            padding: 14px;
+            z-index: 1;
+        }
+
+        .scratch-underlay small {
+            font-size: 0.78rem;
+            color: var(--muted);
+            font-weight: 700;
+        }
+
+        .scratch-underlay .scratch-prize {
+            font-size: 1.45rem;
+            font-weight: 900;
+            color: var(--primary-dark);
+            margin-top: 4px;
+        }
+
+        canvas#scratchCanvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+            touch-action: none;
+            cursor: crosshair;
         }
 
         .action-btn {
@@ -385,13 +389,8 @@
             font-weight: 800;
             cursor: pointer;
             width: 100%;
-            max-width: 340px;
+            max-width: 330px;
             box-shadow: 0 6px 16px rgba(234, 88, 12, 0.25);
-        }
-
-        .action-btn.stop-mode {
-            background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
-            box-shadow: 0 6px 16px rgba(220, 38, 38, 0.35);
         }
 
         .action-btn:disabled {
@@ -658,7 +657,7 @@
 
         @media (max-width: 900px) {
             .stats-strip, .play-grid, .settings-grid { grid-template-columns: 1fr; }
-            .form-row-2 { grid-template-columns: 1fr; }
+            .form-row-2, .box-grid { grid-template-columns: 1fr 1fr; }
             .prize-row { grid-template-columns: 1fr 1fr; }
         }
     </style>
@@ -669,8 +668,8 @@
     <div class="brand">
         <img src="442.png" alt="Logo" class="brand-logo" onerror="this.style.display='none'">
         <div>
-            <h1 id="headerTitle">Min print&copy — Pro Arcade</h1>
-            <small>Stop-on-Target Meter • Spin Wheel • Flip Cards</small>
+            <h1 id="headerTitle">Min print&copy — Game & Win</h1>
+            <small>Spin Wheel • Mystery Boxes • Scratch Card</small>
         </div>
     </div>
     <div class="header-actions">
@@ -699,44 +698,26 @@
     <!-- PLAY VIEW -->
     <div id="playView">
         <div class="game-switcher">
-            <button class="game-mode-btn active" id="modeArcadeBtn" onclick="selectGameMode('arcade')">
-                ⚡ Stop-on-Target
-                <small>အချိန်ကိုက် ရပ်တန့်ဂိမ်း</small>
-            </button>
-            <button class="game-mode-btn" id="modeWheelBtn" onclick="selectGameMode('wheel')">
+            <button class="game-mode-btn active" id="modeWheelBtn" onclick="selectGameMode('wheel')">
                 🎡 Spin Wheel
-                <small>ကံစမ်းမဲစက်ဝိုင်း</small>
+                <small>ကံစမ်းမဲစက်ဝိုင်း လှည့်ရန်</small>
             </button>
-            <button class="game-mode-btn" id="modeCardBtn" onclick="selectGameMode('card')">
-                🃏 Mystery Cards
-                <small>ကံစမ်းကတ် (၄) ကတ်</small>
+            <button class="game-mode-btn" id="modeBoxBtn" onclick="selectGameMode('box')">
+                🎁 Mystery Boxes
+                <small>ကံစမ်းသေတ္တာ (၆) လုံးထဲမှ ရွေးဖွင့်ရန်</small>
+            </button>
+            <button class="game-mode-btn" id="modeScratchBtn" onclick="selectGameMode('scratch')">
+                🪙 Scratch Card
+                <small>ကံစမ်းခြစ်မဲ ခြစ်ပြီး ဖော်ရန်</small>
             </button>
         </div>
 
         <div class="play-grid">
-            <!-- 1. Stop-on-Target Arcade -->
-            <div class="card stage-center" id="stageArcade">
-                <div class="arcade-console">
-                    <div class="arcade-top">
-                        <span>🎯 HOT ZONE TARGET</span>
-                        <span id="arcadeStatusText">READY</span>
-                    </div>
-                    <div class="meter-track" id="meterTrack">
-                        <div class="meter-zone" id="meterZone" style="left: 36%; width: 28%;"></div>
-                        <div class="meter-marker" id="meterMarker" style="left: 0%;"></div>
-                    </div>
-                    <div class="arcade-hint">
-                        လိမ္မော်ရောင် <b>HOT ZONE</b> ထဲ ဝင်ချိန် <b>STOP!</b> နှိပ်ပြီး ဆုမဲယူပါ။
-                    </div>
-                </div>
-                <button class="action-btn" id="arcadeBtn" onclick="toggleArcadeGame()">START METER</button>
-            </div>
-
-            <!-- 2. Spin Wheel -->
-            <div class="card stage-center hidden" id="stageWheel">
+            <!-- Left Game Stage -->
+            <div class="card stage-center" id="stageWheel">
                 <div class="pointer"></div>
                 <div class="wheel-wrap">
-                    <canvas id="wheelCanvas" width="320" height="320"></canvas>
+                    <canvas id="wheelCanvas" width="330" height="330"></canvas>
                     <div class="wheel-center-logo">
                         <img src="442.png" alt="MIN" onerror="this.parentElement.innerText='MIN'">
                     </div>
@@ -744,14 +725,28 @@
                 <button class="action-btn" id="spinBtn" onclick="startSpin()">စက်ဝိုင်းလှည့်မည် (SPIN)</button>
             </div>
 
-            <!-- 3. Flip Cards -->
-            <div class="card stage-center hidden" id="stageCard">
-                <h2 class="section-title" style="margin-bottom:4px;">ကံစမ်းကတ် (၁) ကတ် ရွေးလှန်ပါ</h2>
-                <p style="font-size:0.82rem; color:var(--muted); margin-bottom:8px;">
-                    ကြိုက်တဲ့ ကတ်တစ်ကတ်ကို နှိပ်လှန်ပြီး ကံစမ်းပါ။
+            <div class="card stage-center hidden" id="stageBox">
+                <h2 class="section-title" style="margin-bottom:4px;">ကံစမ်းသေတ္တာ (၁) လုံး ရွေးချယ်ဖွင့်ပါ</h2>
+                <p style="font-size:0.82rem; color:var(--muted); margin-bottom:10px;">
+                    ရွေးလိုက်တဲ့ သေတ္တာထဲက ဆုမဲကို ရရှိမည်ဖြစ်ပြီး ကျန်သေတ္တာများကိုလည်း ဖွင့်ပြပေးပါမည်။
                 </p>
-                <div class="cards-grid" id="flipCardsGrid"></div>
-                <button class="action-btn" id="resetCardsBtn" onclick="initFlipCards()">ကတ်အသစ် ပြန်ချမည်</button>
+                <div class="box-grid" id="mysteryBoxGrid"></div>
+                <button class="action-btn" id="resetBoxesBtn" onclick="initMysteryBoxes()">သေတ္တာအသစ် ပြန်စီမည်</button>
+            </div>
+
+            <div class="card stage-center hidden" id="stageScratch">
+                <h2 class="section-title" style="margin-bottom:4px;">ကံစမ်းခြစ်မဲကို ခြစ်ယူပါ</h2>
+                <p style="font-size:0.82rem; color:var(--muted); margin-bottom:12px;">
+                    ငွေရောင်မျက်နှာပြင်ပေါ်တွင် လက် သို့မဟုတ် Mouse ဖြင့် ခြစ်ပါ။
+                </p>
+                <div class="scratch-stage">
+                    <div class="scratch-underlay">
+                        <small>YOUR PRIZE</small>
+                        <div class="scratch-prize" id="scratchPrizeText">5% OFF</div>
+                    </div>
+                    <canvas id="scratchCanvas" width="320" height="185"></canvas>
+                </div>
+                <button class="action-btn" id="newScratchBtn" onclick="setupScratchCard()">ခြစ်မဲအသစ် ထုတ်မည်</button>
             </div>
 
             <!-- Right Customer & History -->
@@ -779,31 +774,20 @@
     <div id="settingsView" class="hidden">
         <div class="settings-grid">
             <div class="card">
-                <h2 class="section-title">Arcade & Function ဆက်တင်များ</h2>
+                <h2 class="section-title">Function & အသံ ဆက်တင်များ</h2>
 
                 <div class="form-group">
                     <label>ဆိုင်အမည် / Header စာသား</label>
-                    <input type="text" id="cfgShopName" placeholder="Min print&copy — Pro Arcade">
+                    <input type="text" id="cfgShopName" placeholder="Min print&copy — Game & Win">
                 </div>
 
                 <div class="form-group">
                     <label>မူလ ဂိမ်းပုံစံ (Default Game)</label>
                     <select id="cfgDefaultGame">
-                        <option value="arcade">Stop-on-Target (အချိန်ကိုက် ရပ်တန့်ဂိမ်း)</option>
                         <option value="wheel">Spin Wheel (စက်ဝိုင်း)</option>
-                        <option value="card">Mystery Cards (ကတ်လှန်ဂိမ်း)</option>
+                        <option value="box">Mystery Boxes (သေတ္တာရွေး)</option>
+                        <option value="scratch">Scratch Card (ခြစ်မဲ)</option>
                     </select>
-                </div>
-
-                <div class="form-row-2">
-                    <div class="form-group">
-                        <label>Meter အမြန်နှုန်း (1 - 10)</label>
-                        <input type="number" id="cfgMeterSpeed" min="1" max="10" step="1" value="5">
-                    </div>
-                    <div class="form-group">
-                        <label>Hot Zone အကျယ် % (15 - 50)</label>
-                        <input type="number" id="cfgHotZoneWidth" min="15" max="50" step="5" value="28">
-                    </div>
                 </div>
 
                 <div class="form-row-2">
@@ -873,7 +857,7 @@
             <div class="card">
                 <h2 class="section-title">ဆုမဲ / လျှော့ဈေး အကွက်များ</h2>
                 <p style="font-size:0.83rem; color:var(--muted); margin-bottom:14px;">
-                    ဂိမ်းအားလုံးအတွက် ဆုမဲနှင့် ထွက်နှုန်း (%) ကို ဤနေရာမှ တစ်ပြိုင်တည်း ထိန်းချုပ်နိုင်ပါသည်။
+                    ဂိမ်း (၃) မျိုးစလုံးအတွက် ဆုမဲနှင့် ထွက်နှုန်း (%) ကို ဤနေရာမှ တစ်ပြိုင်တည်း ထိန်းချုပ်နိုင်ပါသည်။
                 </p>
                 <div id="prizeEditorList"></div>
                 <div style="display:flex; gap:10px; margin-top:14px; flex-wrap:wrap;">
@@ -930,10 +914,8 @@
     const orangePalette = ["#FF8C00", "#ea580c", "#1e293b", "#f59e0b", "#059669", "#d97706"];
 
     const defaultConfig = {
-        shopName: "Min print&copy — Pro Arcade",
-        defaultGame: "arcade",
-        meterSpeed: 5,
-        hotZoneWidth: 28,
+        shopName: "Min print&copy — Game & Win",
+        defaultGame: "wheel",
         durationSec: 3.8,
         extraSpins: 6,
         dailyLimit: 0,
@@ -957,7 +939,7 @@
     let spinHistory = JSON.parse(localStorage.getItem("min_spin_history")) || [];
     let usedVouchers = JSON.parse(localStorage.getItem("min_spin_vouchers")) || [];
 
-    let currentGameMode = config.defaultGame || "arcade";
+    let currentGameMode = config.defaultGame || "wheel";
 
     let audioCtx = null;
     function getAudioCtx() {
@@ -1024,14 +1006,11 @@
         document.getElementById("voucherLabel").innerText = config.requireVoucher
             ? "ဘောင်ချာ / အော်ဒါ နံပါတ် (မဖြစ်မနေထည့်ရန်)"
             : "ဘောင်ချာ / အော်ဒါ နံပါတ် (Optional)";
-        applyMeterZoneUI();
     }
 
     function populateSettingsForm() {
         document.getElementById("cfgShopName").value = config.shopName;
-        document.getElementById("cfgDefaultGame").value = config.defaultGame || "arcade";
-        document.getElementById("cfgMeterSpeed").value = config.meterSpeed || 5;
-        document.getElementById("cfgHotZoneWidth").value = config.hotZoneWidth || 28;
+        document.getElementById("cfgDefaultGame").value = config.defaultGame || "wheel";
         document.getElementById("cfgDuration").value = config.durationSec;
         document.getElementById("cfgExtraSpins").value = config.extraSpins;
         document.getElementById("cfgDailyLimit").value = config.dailyLimit || 0;
@@ -1047,7 +1026,6 @@
         document.getElementById("tabPlay").classList.toggle("active", view === "play");
         document.getElementById("tabSettings").classList.toggle("active", view === "settings");
         if (view === "settings") {
-            stopArcadeMeter();
             populateSettingsForm();
             renderPrizeEditor();
         } else {
@@ -1058,19 +1036,18 @@
     }
 
     function selectGameMode(mode) {
-        stopArcadeMeter();
         currentGameMode = mode;
-        document.getElementById("modeArcadeBtn").classList.toggle("active", mode === "arcade");
         document.getElementById("modeWheelBtn").classList.toggle("active", mode === "wheel");
-        document.getElementById("modeCardBtn").classList.toggle("active", mode === "card");
+        document.getElementById("modeBoxBtn").classList.toggle("active", mode === "box");
+        document.getElementById("modeScratchBtn").classList.toggle("active", mode === "scratch");
 
-        document.getElementById("stageArcade").classList.toggle("hidden", mode !== "arcade");
         document.getElementById("stageWheel").classList.toggle("hidden", mode !== "wheel");
-        document.getElementById("stageCard").classList.toggle("hidden", mode !== "card");
+        document.getElementById("stageBox").classList.toggle("hidden", mode !== "box");
+        document.getElementById("stageScratch").classList.toggle("hidden", mode !== "scratch");
 
-        if (mode === "arcade") applyMeterZoneUI();
         if (mode === "wheel") drawWheel(currentAngle);
-        if (mode === "card") initFlipCards();
+        if (mode === "box") initMysteryBoxes();
+        if (mode === "scratch") setupScratchCard();
     }
 
     function pickWeightedIndex() {
@@ -1081,23 +1058,6 @@
             if (rand <= 0) return i;
         }
         return 0;
-    }
-
-    function pickWinningPrize() {
-        const winningPool = prizes.filter(p => !/ထပ်စမ်း|try again|no prize/i.test(p.label));
-        const pool = winningPool.length ? winningPool : prizes;
-        const totalW = pool.reduce((sum, p) => sum + Math.max(1, Number(p.weight) || 1), 0);
-        let r = Math.random() * totalW;
-        for (const p of pool) {
-            r -= Math.max(1, Number(p.weight) || 1);
-            if (r <= 0) return p;
-        }
-        return pool[0];
-    }
-
-    function pickRetryPrize() {
-        const retryPool = prizes.filter(p => /ထပ်စမ်း|try again|no prize/i.test(p.label));
-        return retryPool.length ? retryPool[0] : prizes[prizes.length - 1];
     }
 
     function canStartGame() {
@@ -1126,83 +1086,7 @@
         return true;
     }
 
-    // 1. STOP-ON-TARGET ARCADE METER
-    let meterRunning = false;
-    let meterPos = 0; // 0 to 100
-    let meterDir = 1;
-    let meterRaf = null;
-    let lastMeterTick = 0;
-
-    function getHotZoneBounds() {
-        const widthPct = Math.max(15, Math.min(50, Number(config.hotZoneWidth) || 28));
-        const startPct = (100 - widthPct) / 2;
-        return { startPct, endPct: startPct + widthPct, widthPct };
-    }
-
-    function applyMeterZoneUI() {
-        const { startPct, widthPct } = getHotZoneBounds();
-        const zoneEl = document.getElementById("meterZone");
-        zoneEl.style.left = `${startPct}%`;
-        zoneEl.style.width = `${widthPct}%`;
-    }
-
-    function stopArcadeMeter() {
-        meterRunning = false;
-        if (meterRaf) cancelAnimationFrame(meterRaf);
-        meterRaf = null;
-        const btn = document.getElementById("arcadeBtn");
-        btn.classList.remove("stop-mode");
-        btn.innerText = "START METER";
-        document.getElementById("arcadeStatusText").innerText = "READY";
-    }
-
-    function stepArcadeMeter() {
-        if (!meterRunning) return;
-        const speedVal = Math.max(1, Math.min(10, Number(config.meterSpeed) || 5));
-        const stepSize = 0.65 + speedVal * 0.35;
-
-        meterPos += meterDir * stepSize;
-        if (meterPos >= 100) {
-            meterPos = 100;
-            meterDir = -1;
-        } else if (meterPos <= 0) {
-            meterPos = 0;
-            meterDir = 1;
-        }
-
-        document.getElementById("meterMarker").style.left = `${meterPos}%`;
-
-        const now = performance.now();
-        if (now - lastMeterTick > 110) {
-            lastMeterTick = now;
-            playTickSound(620 + Math.round(meterPos * 4));
-        }
-
-        meterRaf = requestAnimationFrame(stepArcadeMeter);
-    }
-
-    function toggleArcadeGame() {
-        if (!meterRunning) {
-            if (!canStartGame()) return;
-            getAudioCtx();
-            meterRunning = true;
-            meterPos = 0;
-            meterDir = 1;
-            const btn = document.getElementById("arcadeBtn");
-            btn.classList.add("stop-mode");
-            btn.innerText = "STOP NOW!";
-            document.getElementById("arcadeStatusText").innerText = "RUNNING";
-            meterRaf = requestAnimationFrame(stepArcadeMeter);
-        } else {
-            stopArcadeMeter();
-            const { startPct, endPct } = getHotZoneBounds();
-            const hit = meterPos >= startPct && meterPos <= endPct;
-            const prize = hit ? pickWinningPrize() : pickRetryPrize();
-            recordWin(prize, hit ? "Arcade HIT" : "Arcade MISS");
-        }
-    }
-
-    // 2. SPIN WHEEL
+    // 1. SPIN WHEEL
     const wheelCanvas = document.getElementById("wheelCanvas");
     const wheelCtx = wheelCanvas.getContext("2d");
     let currentAngle = 0;
@@ -1292,45 +1176,140 @@
         requestAnimationFrame(animate);
     }
 
-    // 3. MYSTERY FLIP CARDS
-    let cardDeck = [];
-    let cardFlipped = false;
+    // 2. MYSTERY BOXES
+    let boxPool = [];
+    let boxPicked = false;
 
-    function initFlipCards() {
-        cardFlipped = false;
-        cardDeck = Array.from({ length: 4 }, () => prizes[pickWeightedIndex()]);
-        const grid = document.getElementById("flipCardsGrid");
-        grid.innerHTML = cardDeck.map((_, idx) => `
-            <div class="flip-card" id="fcard-${idx}" onclick="flipMysteryCard(${idx})">
-                <div style="font-size:1.5rem; font-weight:800;">?</div>
-                <div style="font-size:0.82rem; font-weight:700; margin-top:4px;">CARD #${idx + 1}</div>
+    function initMysteryBoxes() {
+        boxPicked = false;
+        boxPool = Array.from({ length: 6 }, () => prizes[pickWeightedIndex()]);
+        const grid = document.getElementById("mysteryBoxGrid");
+        grid.innerHTML = boxPool.map((p, idx) => `
+            <div class="mystery-box" id="mbox-${idx}" onclick="openMysteryBox(${idx})">
+                <div class="box-icon">🎁</div>
+                <div class="box-label">Box #${idx + 1}</div>
             </div>
         `).join("");
     }
 
-    function flipMysteryCard(idx) {
-        if (cardFlipped) return;
+    function openMysteryBox(idx) {
+        if (boxPicked) return;
         if (!canStartGame()) return;
 
         getAudioCtx();
-        playTickSound(740);
-        cardFlipped = true;
+        playTickSound(660);
+        boxPicked = true;
 
-        const chosen = cardDeck[idx];
-        cardDeck.forEach((p, i) => {
-            const el = document.getElementById(`fcard-${i}`);
+        const chosen = boxPool[idx];
+        boxPool.forEach((p, i) => {
+            const el = document.getElementById(`mbox-${i}`);
             if (!el) return;
             if (i === idx) {
-                el.classList.add("flipped");
-                el.innerHTML = `<div style="font-size:1.2rem;">✨</div><div style="font-size:0.88rem; font-weight:800; margin-top:4px;">${p.label}</div>`;
+                el.classList.add("opened");
+                el.innerHTML = `<div class="box-icon">🎉</div><div class="box-label">${p.label}</div>`;
             } else {
-                el.classList.add("dimmed");
-                el.innerHTML = `<div style="font-size:0.78rem; font-weight:700;">${p.label}</div>`;
+                el.classList.add("peeked");
+                el.innerHTML = `<div class="box-icon">📦</div><div class="box-label" style="font-size:0.75rem;">${p.label}</div>`;
             }
         });
 
-        setTimeout(() => recordWin(chosen, "Card"), 320);
+        setTimeout(() => {
+            recordWin(chosen, "Box");
+        }, 350);
     }
+
+    // 3. SCRATCH CARD
+    const scratchCanvas = document.getElementById("scratchCanvas");
+    const scratchCtx = scratchCanvas.getContext("2d");
+    let scratchPrize = null;
+    let isScratching = false;
+    let scratchRevealed = false;
+    let lastScratchSoundTime = 0;
+
+    function setupScratchCard() {
+        scratchRevealed = false;
+        isScratching = false;
+        scratchPrize = prizes[pickWeightedIndex()];
+        document.getElementById("scratchPrizeText").innerText = scratchPrize.label;
+
+        scratchCtx.globalCompositeOperation = "source-over";
+        const grad = scratchCtx.createLinearGradient(0, 0, scratchCanvas.width, scratchCanvas.height);
+        grad.addColorStop(0, "#cbd5e1");
+        grad.addColorStop(0.5, "#94a3b8");
+        grad.addColorStop(1, "#64748b");
+        scratchCtx.fillStyle = grad;
+        scratchCtx.fillRect(0, 0, scratchCanvas.width, scratchCanvas.height);
+
+        scratchCtx.fillStyle = "#ffffff";
+        scratchCtx.font = "bold 16px sans-serif";
+        scratchCtx.textAlign = "center";
+        scratchCtx.fillText("✨ SCRATCH HERE ✨", scratchCanvas.width / 2, scratchCanvas.height / 2 + 5);
+    }
+
+    function getScratchPos(e) {
+        const rect = scratchCanvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        const scaleX = scratchCanvas.width / rect.width;
+        const scaleY = scratchCanvas.height / rect.height;
+        return {
+            x: (clientX - rect.left) * scaleX,
+            y: (clientY - rect.top) * scaleY
+        };
+    }
+
+    function checkScratchPercent() {
+        if (scratchRevealed) return;
+        const imgData = scratchCtx.getImageData(0, 0, scratchCanvas.width, scratchCanvas.height).data;
+        let transparentPixels = 0;
+        let total = 0;
+        for (let i = 3; i < imgData.length; i += 16) {
+            total++;
+            if (imgData[i] < 128) transparentPixels++;
+        }
+        if (transparentPixels / total > 0.45) {
+            scratchRevealed = true;
+            scratchCtx.clearRect(0, 0, scratchCanvas.width, scratchCanvas.height);
+            recordWin(scratchPrize, "Scratch");
+        }
+    }
+
+    function handleScratchMove(e) {
+        if (!isScratching || scratchRevealed) return;
+        e.preventDefault();
+        const pos = getScratchPos(e);
+        scratchCtx.globalCompositeOperation = "destination-out";
+        scratchCtx.beginPath();
+        scratchCtx.arc(pos.x, pos.y, 22, 0, Math.PI * 2);
+        scratchCtx.fill();
+
+        const now = performance.now();
+        if (now - lastScratchSoundTime > 90) {
+            lastScratchSoundTime = now;
+            playTickSound(960);
+        }
+        checkScratchPercent();
+    }
+
+    scratchCanvas.addEventListener("mousedown", (e) => {
+        if (scratchRevealed) return;
+        if (!canStartGame()) return;
+        getAudioCtx();
+        isScratching = true;
+        handleScratchMove(e);
+    });
+    window.addEventListener("mouseup", () => { isScratching = false; });
+    scratchCanvas.addEventListener("mousemove", handleScratchMove);
+
+    scratchCanvas.addEventListener("touchstart", (e) => {
+        if (scratchRevealed) return;
+        if (!canStartGame()) return;
+        getAudioCtx();
+        isScratching = true;
+        handleScratchMove(e);
+    }, { passive: false });
+    window.addEventListener("touchend", () => { isScratching = false; });
+    scratchCanvas.addEventListener("touchmove", handleScratchMove, { passive: false });
 
     // COUPON, HISTORY & MODAL
     function generateCouponCode() {
@@ -1467,7 +1446,7 @@
             return `
                 <div class="history-item">
                     <div>
-                        <b>${h.customer}</b> <span class="mode-chip">${h.game || "Arcade"}</span>
+                        <b>${h.customer}</b> <span class="mode-chip">${h.game || "Spin"}</span>
                         <div style="font-size:0.78rem; color:var(--muted);">Voucher: ${h.voucher} • ${h.time}</div>
                         ${hasCoupon ? `<span class="coupon-code">Code: ${h.coupon}</span>` : ""}
                     </div>
@@ -1535,9 +1514,7 @@
         const rawName = document.getElementById("cfgShopName").value.trim();
         config = {
             shopName: rawName || defaultConfig.shopName,
-            defaultGame: document.getElementById("cfgDefaultGame").value || "arcade",
-            meterSpeed: Math.max(1, Math.min(10, parseInt(document.getElementById("cfgMeterSpeed").value, 10) || 5)),
-            hotZoneWidth: Math.max(15, Math.min(50, parseInt(document.getElementById("cfgHotZoneWidth").value, 10) || 28)),
+            defaultGame: document.getElementById("cfgDefaultGame").value || "wheel",
             durationSec: Math.max(1.5, Math.min(10, parseFloat(document.getElementById("cfgDuration").value) || 3.8)),
             extraSpins: Math.max(2, Math.min(15, parseInt(document.getElementById("cfgExtraSpins").value, 10) || 6)),
             dailyLimit: Math.max(0, Math.min(50, parseInt(document.getElementById("cfgDailyLimit").value, 10) || 0)),
@@ -1580,7 +1557,7 @@
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
         a.href = url;
-        a.download = "min-arcade-backup.json";
+        a.download = "min-game-backup.json";
         a.click();
         URL.revokeObjectURL(url);
     }
@@ -1607,7 +1584,7 @@
                 renderHistory();
                 updateStats();
                 applyConfigToUI();
-                selectGameMode(config.defaultGame || "arcade");
+                selectGameMode(config.defaultGame || "wheel");
                 showToast("Backup ပြန်ထည့်ပြီးပါပြီ");
             } catch {
                 alert("Backup ဖိုင်ပုံစံ မှားယွင်းနေပါသည်။");
