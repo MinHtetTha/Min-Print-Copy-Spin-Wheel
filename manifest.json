@@ -1,6 +1,6 @@
 {
-  "name": "Min print&copy - Spin & Win Pro",
-  "short_name": "Min Spin",
+  "name": "Min print&copy - Print & Win Arcade",
+  "short_name": "Min Print Game",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#fdf8f3",
