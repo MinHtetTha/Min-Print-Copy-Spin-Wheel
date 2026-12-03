@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Min print&copy - Spin & Win</title>
-    <meta name="theme-color" content="#e11d48">
+    <title>Min print&copy - Spin & Win Pro</title>
+    <meta name="theme-color" content="#FF8C00">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -13,14 +13,17 @@
     <link rel="manifest" href="manifest.json">
     <style>
         :root {
-            --primary: #e11d48;
-            --primary-dark: #be123c;
-            --dark: #0f172a;
+            --primary: #FF8C00;
+            --primary-dark: #ea580c;
+            --primary-soft: #fff7ed;
+            --primary-border: #fed7aa;
+            --dark: #1e293b;
             --surface: #ffffff;
-            --bg: #f8fafc;
+            --bg: #fdf8f3;
             --text: #1e293b;
             --muted: #64748b;
             --border: #e2e8f0;
+            --success: #059669;
         }
 
         * {
@@ -39,35 +42,43 @@
         }
 
         header {
-            background: var(--dark);
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
             color: #fff;
-            padding: 14px 20px;
+            padding: 14px 22px;
             display: flex;
             justify-content: space-between;
             align-items: center;
             gap: 12px;
             flex-wrap: wrap;
+            box-shadow: 0 4px 16px rgba(234, 88, 12, 0.22);
         }
 
         .brand {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 12px;
         }
 
-        .brand-badge {
-            background: var(--primary);
-            color: #fff;
-            font-weight: 800;
-            padding: 6px 10px;
-            border-radius: 8px;
-            font-size: 0.9rem;
-            letter-spacing: 0.5px;
+        .brand-logo {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            object-fit: cover;
+            background: rgba(255,255,255,0.2);
+            border: 2px solid rgba(255,255,255,0.75);
         }
 
         .brand h1 {
-            font-size: 1.15rem;
-            font-weight: 700;
+            font-size: 1.2rem;
+            font-weight: 800;
+            letter-spacing: 0.2px;
+        }
+
+        .brand small {
+            display: block;
+            font-size: 0.75rem;
+            opacity: 0.92;
+            font-weight: 500;
         }
 
         .header-actions {
@@ -78,44 +89,82 @@
         }
 
         .nav-btn {
-            background: rgba(255,255,255,0.1);
+            background: rgba(255,255,255,0.18);
             color: #fff;
-            border: 1px solid rgba(255,255,255,0.18);
-            padding: 7px 14px;
-            border-radius: 8px;
+            border: 1px solid rgba(255,255,255,0.35);
+            padding: 8px 15px;
+            border-radius: 10px;
             cursor: pointer;
             font-size: 0.88rem;
-            font-weight: 600;
+            font-weight: 700;
+            transition: all 0.18s;
         }
 
-        .nav-btn.active, .nav-btn:hover {
-            background: var(--primary);
-            border-color: var(--primary);
+        .nav-btn:hover {
+            background: rgba(255,255,255,0.28);
+        }
+
+        .nav-btn.active {
+            background: #fff;
+            color: var(--primary-dark);
+            border-color: #fff;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
         }
 
         .install-btn {
-            background: #10b981;
+            background: var(--dark);
             color: #fff;
             border: none;
-            padding: 7px 13px;
-            border-radius: 8px;
-            font-size: 0.85rem;
+            padding: 8px 14px;
+            border-radius: 10px;
+            font-size: 0.84rem;
             font-weight: 700;
             cursor: pointer;
             display: none;
         }
 
         .main-container {
-            max-width: 1140px;
+            max-width: 1160px;
             width: 100%;
             margin: 20px auto;
             padding: 0 16px 40px;
         }
 
+        .stats-strip {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            margin-bottom: 20px;
+        }
+
+        .stat-box {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--primary);
+            border-radius: 14px;
+            padding: 14px 16px;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+        }
+
+        .stat-box span {
+            font-size: 0.78rem;
+            color: var(--muted);
+            font-weight: 600;
+            display: block;
+        }
+
+        .stat-box strong {
+            font-size: 1.35rem;
+            color: var(--dark);
+            font-weight: 800;
+            margin-top: 2px;
+            display: block;
+        }
+
         .spin-grid {
             display: grid;
-            grid-template-columns: 1.1fr 0.9fr;
-            gap: 24px;
+            grid-template-columns: 1.08fr 0.92fr;
+            gap: 22px;
             align-items: start;
         }
 
@@ -129,9 +178,9 @@
         .card {
             background: var(--surface);
             border: 1px solid var(--border);
-            border-radius: 16px;
+            border-radius: 18px;
             padding: 20px;
-            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+            box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);
         }
 
         .wheel-stage {
@@ -139,47 +188,81 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            padding: 10px 0 6px;
+            padding: 12px 0 8px;
             position: relative;
         }
 
         .pointer {
             width: 0;
             height: 0;
-            border-left: 16px solid transparent;
-            border-right: 16px solid transparent;
-            border-top: 30px solid var(--dark);
-            filter: drop-shadow(0 3px 4px rgba(0,0,0,0.25));
-            margin-bottom: -10px;
+            border-left: 17px solid transparent;
+            border-right: 17px solid transparent;
+            border-top: 32px solid var(--primary-dark);
+            filter: drop-shadow(0 3px 5px rgba(234, 88, 12, 0.35));
+            margin-bottom: -11px;
             z-index: 5;
         }
 
-        canvas#wheelCanvas {
-            max-width: 100%;
+        .wheel-wrap {
+            position: relative;
             width: 340px;
+            max-width: 100%;
             height: 340px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        canvas#wheelCanvas {
+            width: 100%;
+            height: 100%;
             border-radius: 50%;
-            box-shadow: 0 10px 25px rgba(15, 23, 42, 0.16);
-            border: 6px solid var(--dark);
+            box-shadow: 0 12px 28px rgba(234, 88, 12, 0.16);
+            border: 6px solid var(--primary);
+        }
+
+        .wheel-center-logo {
+            position: absolute;
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            background: #fff;
+            border: 3px solid var(--primary-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+            pointer-events: none;
+            font-weight: 800;
+            font-size: 0.72rem;
+            color: var(--primary-dark);
+        }
+
+        .wheel-center-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
         }
 
         .spin-btn {
             margin-top: 20px;
-            background: var(--primary);
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
             color: #fff;
             border: none;
             padding: 14px 32px;
-            border-radius: 12px;
+            border-radius: 14px;
             font-size: 1.05rem;
-            font-weight: 700;
+            font-weight: 800;
             cursor: pointer;
             width: 100%;
             max-width: 340px;
-            transition: transform 0.1s, background 0.2s;
+            box-shadow: 0 6px 16px rgba(234, 88, 12, 0.28);
+            transition: transform 0.12s, box-shadow 0.2s;
         }
 
         .spin-btn:hover:not(:disabled) {
-            background: var(--primary-dark);
+            box-shadow: 0 8px 20px rgba(234, 88, 12, 0.36);
         }
 
         .spin-btn:active:not(:disabled) {
@@ -187,13 +270,14 @@
         }
 
         .spin-btn:disabled {
-            background: #94a3b8;
+            background: #cbd5e1;
+            box-shadow: none;
             cursor: not-allowed;
         }
 
         h2.section-title {
             font-size: 1.05rem;
-            font-weight: 700;
+            font-weight: 800;
             margin-bottom: 14px;
             color: var(--dark);
         }
@@ -210,7 +294,7 @@
 
         label {
             display: block;
-            font-size: 0.85rem;
+            font-size: 0.84rem;
             font-weight: 600;
             color: var(--muted);
             margin-bottom: 5px;
@@ -221,7 +305,7 @@
             padding: 10px 12px;
             border: 1.5px solid var(--border);
             border-radius: 10px;
-            font-size: 0.95rem;
+            font-size: 0.94rem;
             outline: none;
             background: #fff;
         }
@@ -236,9 +320,9 @@
             align-items: center;
             padding: 10px 12px;
             border: 1px solid var(--border);
-            border-radius: 10px;
+            border-radius: 12px;
             margin-bottom: 10px;
-            background: #f8fafc;
+            background: var(--primary-soft);
             gap: 12px;
         }
 
@@ -256,14 +340,14 @@
         .toggle-item input[type="checkbox"] {
             width: 20px;
             height: 20px;
-            accent-color: var(--primary);
+            accent-color: var(--primary-dark);
             cursor: pointer;
             flex-shrink: 0;
         }
 
         .history-list {
             margin-top: 12px;
-            max-height: 280px;
+            max-height: 290px;
             overflow-y: auto;
         }
 
@@ -271,7 +355,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 10px 12px;
+            padding: 11px 12px;
             border-bottom: 1px dashed var(--border);
             font-size: 0.88rem;
             gap: 10px;
@@ -282,10 +366,10 @@
         }
 
         .prize-tag {
-            background: #fff1f2;
+            background: var(--primary-soft);
             color: var(--primary-dark);
-            border: 1px solid #fecdd3;
-            padding: 3px 8px;
+            border: 1px solid var(--primary-border);
+            padding: 3px 9px;
             border-radius: 999px;
             font-weight: 700;
             font-size: 0.78rem;
@@ -299,8 +383,28 @@
             font-size: 0.76rem;
             background: #f1f5f9;
             color: var(--dark);
-            padding: 2px 6px;
+            padding: 2px 7px;
             border-radius: 6px;
+        }
+
+        .claim-btn {
+            border: none;
+            padding: 4px 8px;
+            border-radius: 7px;
+            font-size: 0.74rem;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 4px;
+        }
+
+        .claim-btn.active-coupon {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .claim-btn.used-coupon {
+            background: #f1f5f9;
+            color: var(--muted);
         }
 
         .btn-secondary {
@@ -308,9 +412,9 @@
             color: var(--dark);
             border: 1px solid var(--border);
             padding: 8px 12px;
-            border-radius: 8px;
+            border-radius: 9px;
             cursor: pointer;
-            font-size: 0.85rem;
+            font-size: 0.84rem;
             font-weight: 600;
         }
 
@@ -319,7 +423,7 @@
             color: #b91c1c;
             border: 1px solid #fecaca;
             padding: 7px 11px;
-            border-radius: 8px;
+            border-radius: 9px;
             cursor: pointer;
             font-size: 0.82rem;
             font-weight: 600;
@@ -333,17 +437,17 @@
             border-radius: 10px;
             cursor: pointer;
             font-size: 0.9rem;
-            font-weight: 600;
+            font-weight: 700;
         }
 
         .btn-save {
-            background: var(--primary);
+            background: var(--primary-dark);
             color: #fff;
             border: none;
             padding: 11px 20px;
             border-radius: 10px;
             cursor: pointer;
-            font-size: 0.95rem;
+            font-size: 0.94rem;
             font-weight: 700;
         }
 
@@ -358,9 +462,10 @@
         .prob-pill {
             font-size: 0.78rem;
             font-weight: 700;
-            color: var(--muted);
+            color: var(--primary-dark);
             text-align: center;
-            background: #f1f5f9;
+            background: var(--primary-soft);
+            border: 1px solid var(--primary-border);
             padding: 6px 4px;
             border-radius: 8px;
         }
@@ -382,12 +487,12 @@
 
         .modal-box {
             background: #fff;
-            border-radius: 18px;
+            border-radius: 20px;
             padding: 26px 22px;
-            max-width: 380px;
+            max-width: 390px;
             width: 100%;
             text-align: center;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+            box-shadow: 0 22px 45px rgba(0,0,0,0.25);
             position: relative;
             z-index: 1002;
         }
@@ -395,12 +500,18 @@
         .modal-prize {
             font-size: 1.5rem;
             font-weight: 800;
-            color: var(--primary);
+            color: var(--primary-dark);
             margin: 12px 0;
-            padding: 12px;
-            background: #fff1f2;
-            border-radius: 12px;
-            border: 1px dashed var(--primary);
+            padding: 13px;
+            background: var(--primary-soft);
+            border-radius: 14px;
+            border: 1.5px dashed var(--primary);
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 14px;
         }
 
         #confettiCanvas {
@@ -434,8 +545,15 @@
             opacity: 1;
         }
 
+        @media print {
+            body * { visibility: hidden; }
+            #resultModal, #resultModal * { visibility: visible; }
+            #resultModal { position: static; background: none; display: block !important; }
+            .modal-actions { display: none !important; }
+        }
+
         @media (max-width: 900px) {
-            .spin-grid, .settings-grid {
+            .stats-strip, .spin-grid, .settings-grid {
                 grid-template-columns: 1fr;
             }
             .form-row-2 {
@@ -451,8 +569,11 @@
 
 <header>
     <div class="brand">
-        <span class="brand-badge">MIN</span>
-        <h1 id="headerTitle">Min print&copy — Spin & Win</h1>
+        <img src="442.png" alt="Logo" class="brand-logo" onerror="this.style.display='none'">
+        <div>
+            <h1 id="headerTitle">Min print&copy — Spin & Win</h1>
+            <small>Customer Rewards & Instant Discount Wheel</small>
+        </div>
     </div>
     <div class="header-actions">
         <button class="install-btn" id="btnInstall" onclick="installPWA()">Install App</button>
@@ -462,11 +583,32 @@
 </header>
 
 <div class="main-container">
+    <!-- TODAY STATS -->
+    <div class="stats-strip">
+        <div class="stat-box">
+            <span>ဒီနေ့ လှည့်ခဲ့သည့်အကြိမ်</span>
+            <strong id="statTodaySpins">0</strong>
+        </div>
+        <div class="stat-box">
+            <span>ဆုမဲ / Coupon ထွက်သည့်အကြိမ်</span>
+            <strong id="statTodayWins">0</strong>
+        </div>
+        <div class="stat-box">
+            <span>အသုံးပြုပြီး Coupon</span>
+            <strong id="statUsedCoupons">0</strong>
+        </div>
+    </div>
+
     <!-- SPIN VIEW -->
     <div id="spinView" class="spin-grid">
         <div class="card wheel-stage">
             <div class="pointer"></div>
-            <canvas id="wheelCanvas" width="340" height="340"></canvas>
+            <div class="wheel-wrap">
+                <canvas id="wheelCanvas" width="340" height="340"></canvas>
+                <div class="wheel-center-logo" id="wheelCenterLogo">
+                    <img src="442.png" alt="MIN" onerror="this.parentElement.innerText='MIN'">
+                </div>
+            </div>
             <button class="spin-btn" id="spinBtn" onclick="startSpin()">စက်ဝိုင်းလှည့်မည် (SPIN)</button>
         </div>
 
@@ -510,6 +652,11 @@
                         <label>အပိုလှည့်ပတ်အရေအတွက်</label>
                         <input type="number" id="cfgExtraSpins" min="2" max="15" step="1" value="6">
                     </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Customer တစ်ဦး တစ်နေ့ လှည့်ခွင့်အများဆုံး (0 = အကန့်အသတ်မရှိ)</label>
+                    <input type="number" id="cfgDailyLimit" min="0" max="50" step="1" value="0">
                 </div>
 
                 <div class="toggle-item">
@@ -581,13 +728,17 @@
 <!-- RESULT MODAL -->
 <div class="modal-backdrop" id="resultModal">
     <div class="modal-box">
-        <div style="font-size:0.9rem; color:var(--muted); font-weight:600;" id="modalHeaderTitle">Min print&copy ရလဒ်</div>
+        <div style="font-size:0.9rem; color:var(--muted); font-weight:700;" id="modalHeaderTitle">Min print&copy ရလဒ်</div>
         <div id="modalCust" style="font-size:0.95rem; margin-top:6px; font-weight:600;"></div>
         <div class="modal-prize" id="modalPrizeText"></div>
-        <div style="font-size:0.82rem; color:var(--muted); margin-bottom:14px;">
-            Coupon Code: <b id="modalCouponCode" style="font-family:monospace; color:var(--dark);"></b>
+        <div style="font-size:0.84rem; color:var(--muted);">
+            Coupon Code: <b id="modalCouponCode" style="font-family:monospace; color:var(--dark); font-size:0.95rem;"></b>
         </div>
-        <button class="spin-btn" style="margin-top:0; padding:11px 20px;" onclick="closeModal()">အိုကေ (ဆက်လက်အသုံးပြုမည်)</button>
+        <div class="modal-actions">
+            <button class="btn-secondary" style="flex:1;" onclick="copyCoupon()">Copy Code</button>
+            <button class="btn-secondary" style="flex:1;" onclick="window.print()">Print</button>
+        </div>
+        <button class="spin-btn" style="margin-top:10px; padding:11px 20px;" onclick="closeModal()">အိုကေ (ဆက်လက်အသုံးပြုမည်)</button>
     </div>
 </div>
 
@@ -614,10 +765,13 @@
         });
     }
 
+    const orangePalette = ["#FF8C00", "#ea580c", "#1e293b", "#f59e0b", "#059669", "#d97706"];
+
     const defaultConfig = {
         shopName: "Min print&copy — Spin & Win",
         durationSec: 3.8,
         extraSpins: 6,
+        dailyLimit: 0,
         soundEnabled: true,
         lockVoucher: true,
         requireVoucher: false,
@@ -625,12 +779,12 @@
     };
 
     const defaultPrizes = [
-        { label: "5% OFF", weight: 30, color: "#e11d48" },
-        { label: "500 KS OFF", weight: 25, color: "#0f172a" },
-        { label: "10% OFF", weight: 15, color: "#d97706" },
+        { label: "5% OFF", weight: 30, color: "#FF8C00" },
+        { label: "500 KS OFF", weight: 25, color: "#1e293b" },
+        { label: "10% OFF", weight: 15, color: "#ea580c" },
         { label: "A4 Print Free (3p)", weight: 10, color: "#059669" },
-        { label: "1,000 KS OFF", weight: 8, color: "#2563eb" },
-        { label: "ကံထပ်စမ်းပါ", weight: 35, color: "#475569" }
+        { label: "1,000 KS OFF", weight: 8, color: "#d97706" },
+        { label: "ကံထပ်စမ်းပါ", weight: 35, color: "#64748b" }
     ];
 
     let config = { ...defaultConfig, ...(JSON.parse(localStorage.getItem("min_spin_config")) || {}) };
@@ -638,7 +792,6 @@
     let spinHistory = JSON.parse(localStorage.getItem("min_spin_history")) || [];
     let usedVouchers = JSON.parse(localStorage.getItem("min_spin_vouchers")) || [];
 
-    // Web Audio API Sound Synthesizer
     let audioCtx = null;
     function getAudioCtx() {
         if (!audioCtx) {
@@ -658,7 +811,7 @@
         const osc = ctxAudio.createOscillator();
         const gain = ctxAudio.createGain();
         osc.type = "triangle";
-        osc.frequency.setValueAtTime(780, ctxAudio.currentTime);
+        osc.frequency.setValueAtTime(820, ctxAudio.currentTime);
         gain.gain.setValueAtTime(0.08, ctxAudio.currentTime);
         gain.gain.exponentialRampToValueAtTime(0.001, ctxAudio.currentTime + 0.045);
         osc.connect(gain);
@@ -693,6 +846,10 @@
     let isSpinning = false;
     let lastTickSlice = -1;
 
+    function getTodayKey() {
+        return new Date().toLocaleDateString("en-CA");
+    }
+
     function showToast(msg) {
         const toast = document.getElementById("toastBox");
         toast.innerText = msg;
@@ -712,6 +869,7 @@
         document.getElementById("cfgShopName").value = config.shopName;
         document.getElementById("cfgDuration").value = config.durationSec;
         document.getElementById("cfgExtraSpins").value = config.extraSpins;
+        document.getElementById("cfgDailyLimit").value = config.dailyLimit || 0;
         document.getElementById("cfgSound").checked = !!config.soundEnabled;
         document.getElementById("cfgLockVoucher").checked = !!config.lockVoucher;
         document.getElementById("cfgRequireVoucher").checked = !!config.requireVoucher;
@@ -730,6 +888,7 @@
         if (view === "spin") {
             applyConfigToUI();
             drawWheel(currentAngle);
+            updateStats();
         }
     }
 
@@ -750,7 +909,7 @@
             ctx.moveTo(cx, cy);
             ctx.arc(cx, cy, radius, start, end);
             ctx.closePath();
-            ctx.fillStyle = prizes[i].color || "#e11d48";
+            ctx.fillStyle = prizes[i].color || "#FF8C00";
             ctx.fill();
             ctx.lineWidth = 2;
             ctx.strokeStyle = "#ffffff";
@@ -765,14 +924,6 @@
             ctx.fillText(prizes[i].label, radius - 14, 5);
             ctx.restore();
         }
-
-        ctx.beginPath();
-        ctx.arc(cx, cy, 22, 0, Math.PI * 2);
-        ctx.fillStyle = "#ffffff";
-        ctx.fill();
-        ctx.lineWidth = 3;
-        ctx.strokeStyle = "#0f172a";
-        ctx.stroke();
     }
 
     function pickWeightedIndex() {
@@ -789,6 +940,7 @@
         if (isSpinning || prizes.length < 2) return;
 
         const vNo = document.getElementById("voucherNo").value.trim();
+        const cust = document.getElementById("custInfo").value.trim();
 
         if (config.requireVoucher && !vNo) {
             alert("ကျေးဇူးပြု၍ ဘောင်ချာ / အော်ဒါ နံပါတ် ထည့်သွင်းပါ။");
@@ -798,6 +950,18 @@
         if (config.lockVoucher && vNo && usedVouchers.includes(vNo.toLowerCase())) {
             alert(`ဘောင်ချာနံပါတ် "${vNo}" သည် ကံစမ်းမဲ လှည့်ပြီးသား ဖြစ်ပါသည်။`);
             return;
+        }
+
+        const dailyLimit = Number(config.dailyLimit) || 0;
+        if (dailyLimit > 0 && cust) {
+            const todayKey = getTodayKey();
+            const custTodayCount = spinHistory.filter(
+                h => h.dayKey === todayKey && h.customer.toLowerCase() === cust.toLowerCase()
+            ).length;
+            if (custTodayCount >= dailyLimit) {
+                alert(`"${cust}" အတွက် ဒီနေ့ လှည့်ခွင့် (${dailyLimit} ကြိမ်) ပြည့်သွားပါပြီ။`);
+                return;
+            }
         }
 
         getAudioCtx();
@@ -860,8 +1024,8 @@
         cCanvas.height = window.innerHeight;
         cCanvas.style.display = "block";
 
-        const colors = ["#e11d48", "#f59e0b", "#10b981", "#2563eb", "#8b5cf6"];
-        const pieces = Array.from({ length: 80 }, () => ({
+        const colors = ["#FF8C00", "#ea580c", "#f59e0b", "#10b981", "#1e293b"];
+        const pieces = Array.from({ length: 85 }, () => ({
             x: Math.random() * cCanvas.width,
             y: -20 - Math.random() * 140,
             w: 7 + Math.random() * 6,
@@ -901,6 +1065,7 @@
     function finishSpin(prize, vNo) {
         const cust = document.getElementById("custInfo").value.trim() || "General Customer";
         const timeStr = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+        const dayKey = getTodayKey();
         const isRetry = /ထပ်စမ်း|try again|no prize/i.test(prize.label);
         const coupon = isRetry ? "-" : generateCouponCode();
 
@@ -913,16 +1078,20 @@
         }
 
         const record = {
+            id: Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+            dayKey,
             voucher: vNo || "-",
             customer: cust,
             prize: prize.label,
             coupon,
+            used: false,
             time: timeStr
         };
         spinHistory.unshift(record);
-        spinHistory = spinHistory.slice(0, 50);
+        spinHistory = spinHistory.slice(0, 100);
         localStorage.setItem("min_spin_history", JSON.stringify(spinHistory));
         renderHistory();
+        updateStats();
 
         document.getElementById("modalCust").innerText = `${cust}${vNo ? " (" + vNo + ")" : ""}`;
         document.getElementById("modalPrizeText").innerText = prize.label;
@@ -935,8 +1104,33 @@
         }
     }
 
+    function copyCoupon() {
+        const code = document.getElementById("modalCouponCode").innerText;
+        if (!code || code === "-") return;
+        navigator.clipboard?.writeText(code).catch(() => {});
+        showToast(`Coupon Code (${code}) ကူးယူပြီးပါပြီ`);
+    }
+
     function closeModal() {
         document.getElementById("resultModal").style.display = "none";
+    }
+
+    function toggleCouponUsed(id) {
+        spinHistory = spinHistory.map(item => item.id === id ? { ...item, used: !item.used } : item);
+        localStorage.setItem("min_spin_history", JSON.stringify(spinHistory));
+        renderHistory();
+        updateStats();
+    }
+
+    function updateStats() {
+        const todayKey = getTodayKey();
+        const todayItems = spinHistory.filter(h => h.dayKey === todayKey);
+        const todayWins = todayItems.filter(h => h.coupon && h.coupon !== "-").length;
+        const usedCount = spinHistory.filter(h => h.coupon && h.coupon !== "-" && h.used).length;
+
+        document.getElementById("statTodaySpins").innerText = todayItems.length;
+        document.getElementById("statTodayWins").innerText = todayWins;
+        document.getElementById("statUsedCoupons").innerText = usedCount;
     }
 
     function renderHistory() {
@@ -945,16 +1139,28 @@
             list.innerHTML = `<div style="text-align:center; color:var(--muted); padding:20px;">လှည့်ထားသော မှတ်တမ်း မရှိသေးပါ</div>`;
             return;
         }
-        list.innerHTML = spinHistory.map(h => `
-            <div class="history-item">
-                <div>
-                    <b>${h.customer}</b>
-                    <div style="font-size:0.78rem; color:var(--muted);">Voucher: ${h.voucher} • ${h.time}</div>
-                    ${h.coupon && h.coupon !== "-" ? `<span class="coupon-code">Code: ${h.coupon}</span>` : ""}
+        list.innerHTML = spinHistory.map(h => {
+            const hasCoupon = h.coupon && h.coupon !== "-";
+            return `
+                <div class="history-item">
+                    <div>
+                        <b>${h.customer}</b>
+                        <div style="font-size:0.78rem; color:var(--muted);">Voucher: ${h.voucher} • ${h.time}</div>
+                        ${hasCoupon ? `<span class="coupon-code">Code: ${h.coupon}</span>` : ""}
+                    </div>
+                    <div style="text-align:right;">
+                        <span class="prize-tag">${h.prize}</span>
+                        ${hasCoupon ? `
+                            <div>
+                                <button class="claim-btn ${h.used ? "used-coupon" : "active-coupon"}" onclick="toggleCouponUsed('${h.id}')">
+                                    ${h.used ? "သုံးပြီး (Used)" : "အသုံးပြုရန် (Active)"}
+                                </button>
+                            </div>
+                        ` : ""}
+                    </div>
                 </div>
-                <span class="prize-tag">${h.prize}</span>
-            </div>
-        `).join("");
+            `;
+        }).join("");
     }
 
     function clearHistory() {
@@ -964,6 +1170,7 @@
             localStorage.removeItem("min_spin_history");
             localStorage.removeItem("min_spin_vouchers");
             renderHistory();
+            updateStats();
         }
     }
 
@@ -987,7 +1194,8 @@
     }
 
     function addPrizeRow() {
-        prizes.push({ label: "New Offer", weight: 10, color: "#0284c7" });
+        const nextColor = orangePalette[prizes.length % orangePalette.length];
+        prizes.push({ label: "New Offer", weight: 10, color: nextColor });
         renderPrizeEditor();
     }
 
@@ -1006,6 +1214,7 @@
             shopName: rawName || defaultConfig.shopName,
             durationSec: Math.max(1.5, Math.min(10, parseFloat(document.getElementById("cfgDuration").value) || 3.8)),
             extraSpins: Math.max(2, Math.min(15, parseInt(document.getElementById("cfgExtraSpins").value, 10) || 6)),
+            dailyLimit: Math.max(0, Math.min(50, parseInt(document.getElementById("cfgDailyLimit").value, 10) || 0)),
             soundEnabled: document.getElementById("cfgSound").checked,
             lockVoucher: document.getElementById("cfgLockVoucher").checked,
             requireVoucher: document.getElementById("cfgRequireVoucher").checked,
@@ -1015,7 +1224,7 @@
         prizes = prizes.map(p => ({
             label: (p.label || "").trim() || "Offer",
             weight: Math.max(1, parseInt(p.weight, 10) || 1),
-            color: p.color || "#e11d48"
+            color: p.color || "#FF8C00"
         }));
 
         localStorage.setItem("min_spin_config", JSON.stringify(config));
@@ -1070,6 +1279,7 @@
                 populateSettingsForm();
                 renderPrizeEditor();
                 renderHistory();
+                updateStats();
                 applyConfigToUI();
                 drawWheel(currentAngle);
                 showToast("Backup ပြန်ထည့်ပြီးပါပြီ");
@@ -1083,6 +1293,7 @@
     applyConfigToUI();
     drawWheel(currentAngle);
     renderHistory();
+    updateStats();
 </script>
 </body>
 </html>
