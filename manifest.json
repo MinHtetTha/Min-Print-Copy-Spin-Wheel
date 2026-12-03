@@ -1,10 +1,10 @@
 {
-  "name": "Min print&copy - Spin & Win",
+  "name": "Min print&copy - Spin & Win Pro",
   "short_name": "Min Spin",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#f8fafc",
-  "theme_color": "#e11d48",
+  "background_color": "#fdf8f3",
+  "theme_color": "#FF8C00",
   "icons": [
     {
       "src": "442.png",
