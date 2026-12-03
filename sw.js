@@ -1,4 +1,4 @@
-const CACHE_NAME = "min-print-game-v1";
+const CACHE_NAME = "min-print-game-v2";
 const ASSETS = [
   "./",
   "./index.html",
