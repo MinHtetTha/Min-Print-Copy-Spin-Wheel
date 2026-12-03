@@ -19,12 +19,11 @@
             --primary-soft: #fff7ed;
             --primary-border: #fed7aa;
             --dark: #0f172a;
-            --surface: rgba(255, 255, 255, 0.94);
+            --surface: rgba(255, 255, 255, 0.92);
             --bg: #fdf7f0;
             --text: #1e293b;
             --muted: #64748b;
-            --border: rgba(226, 232, 240, 0.9);
-            --success: #059669;
+            --border: rgba(226, 232, 240, 0.92);
         }
 
         * {
@@ -35,14 +34,51 @@
         }
 
         body {
-            background:
-                radial-gradient(circle at 12% 8%, rgba(255, 140, 0, 0.14), transparent 36%),
-                radial-gradient(circle at 88% 18%, rgba(234, 88, 12, 0.11), transparent 38%),
-                var(--bg);
+            background-color: var(--bg);
             color: var(--text);
             min-height: 100vh;
             display: flex;
             flex-direction: column;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Full-screen Video Background Layer */
+        .video-bg-layer {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+            background: linear-gradient(160deg, #fffaf4 0%, #fdf3e7 55%, #ffedd5 100%);
+        }
+
+        #bgVideo {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: none;
+        }
+
+        .video-scrim {
+            position: absolute;
+            inset: 0;
+            background: rgba(253, 247, 240, 0.42);
+            backdrop-filter: blur(2px);
+            display: none;
+        }
+
+        .video-bg-layer.has-video #bgVideo,
+        .video-bg-layer.has-video .video-scrim {
+            display: block;
+        }
+
+        header,
+        .main-container,
+        .modal-backdrop,
+        .toast {
+            position: relative;
+            z-index: 1;
         }
 
         header {
@@ -96,25 +132,6 @@
             flex-wrap: wrap;
         }
 
-        .bgm-pill {
-            background: rgba(15, 23, 42, 0.22);
-            border: 1px solid rgba(255, 255, 255, 0.35);
-            color: #fff;
-            padding: 7px 12px;
-            border-radius: 999px;
-            font-size: 0.82rem;
-            font-weight: 700;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            transition: background 0.18s;
-        }
-
-        .bgm-pill:hover {
-            background: rgba(15, 23, 42, 0.35);
-        }
-
         .nav-btn {
             background: rgba(255, 255, 255, 0.18);
             color: #fff;
@@ -166,6 +183,7 @@
 
         .stat-box {
             background: var(--surface);
+            backdrop-filter: blur(10px);
             border: 1px solid var(--border);
             border-top: 4px solid var(--primary);
             border-radius: 16px;
@@ -204,11 +222,11 @@
 
         .card {
             background: var(--surface);
-            backdrop-filter: blur(8px);
+            backdrop-filter: blur(10px);
             border: 1px solid var(--border);
             border-radius: 22px;
             padding: 22px;
-            box-shadow: 0 12px 28px rgba(15, 23, 42, 0.05);
+            box-shadow: 0 12px 28px rgba(15, 23, 42, 0.06);
         }
 
         .wheel-stage {
@@ -363,10 +381,20 @@
             box-shadow: 0 0 0 3px rgba(255, 140, 0, 0.15);
         }
 
-        input[type="range"] {
-            width: 100%;
-            accent-color: var(--primary-dark);
-            cursor: pointer;
+        .video-box {
+            border: 1.5px dashed var(--primary);
+            background: var(--primary-soft);
+            border-radius: 14px;
+            padding: 13px;
+            margin-bottom: 13px;
+        }
+
+        .video-status {
+            font-size: 0.82rem;
+            color: var(--dark);
+            font-weight: 700;
+            margin-bottom: 9px;
+            word-break: break-all;
         }
 
         .toggle-item {
@@ -629,6 +657,11 @@
 </head>
 <body>
 
+<div class="video-bg-layer" id="videoBgLayer" aria-hidden="true">
+    <video id="bgVideo" autoplay loop muted playsinline></video>
+    <div class="video-scrim"></div>
+</div>
+
 <header>
     <div class="brand">
         <img src="442.png" alt="Logo" class="brand-logo" onerror="this.style.display='none'">
@@ -638,7 +671,6 @@
         </div>
     </div>
     <div class="header-actions">
-        <button class="bgm-pill" id="headerBgmBtn" onclick="toggleBGMFromHeader()">♪ BGM: ON</button>
         <button class="install-btn" id="btnInstall" onclick="installPWA()">Install App</button>
         <button class="nav-btn active" id="tabSpin" onclick="switchView('spin')">ကံစမ်းမဲလှည့်ရန်</button>
         <button class="nav-btn" id="tabSettings" onclick="switchView('settings')">ဆုမဲဆက်တင်</button>
@@ -698,9 +730,21 @@
     <!-- SETTINGS VIEW -->
     <div id="settingsView" class="hidden">
         <div class="settings-grid">
-            <!-- Left: Function & Sound Controls -->
+            <!-- Left: Function & Video Controls -->
             <div class="card">
-                <h2 class="section-title">Function & နောက်ခံတီးလုံး ဆက်တင်များ</h2>
+                <h2 class="section-title">နောက်ခံ Video & Function ဆက်တင်များ</h2>
+
+                <div class="video-box">
+                    <label style="color:var(--dark); margin-bottom:6px;">နောက်ခံ Video (Upload Video)</label>
+                    <div class="video-status" id="videoStatusText">နောက်ခံ Video မရွေးရသေးပါ (Default Warm Theme)</div>
+                    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                        <label class="btn-save" style="margin:0; cursor:pointer; padding:9px 15px; font-size:0.86rem;">
+                            Video ရွေးတင်မည်
+                            <input type="file" id="bgVideoInput" accept="video/*" style="display:none;" onchange="handleVideoUpload(event)">
+                        </label>
+                        <button type="button" class="btn-danger" onclick="clearBackgroundVideo()">Video ဖျက်မည်</button>
+                    </div>
+                </div>
 
                 <div class="form-group">
                     <label>ဆိုင်အမည် / Header စာသား</label>
@@ -721,19 +765,6 @@
                 <div class="form-group">
                     <label>Customer တစ်ဦး တစ်နေ့ လှည့်ခွင့်အများဆုံး (0 = အကန့်အသတ်မရှိ)</label>
                     <input type="number" id="cfgDailyLimit" min="0" max="50" step="1" value="0">
-                </div>
-
-                <div class="toggle-item">
-                    <div class="toggle-text">
-                        <b>နောက်ခံတီးလုံး (Ambient Background Music)</b>
-                        <small>ဆိုင်ထဲမှာ ငြိမ့်ညောင်းတဲ့ တီးလုံးလေး ဆက်တိုက်တီးနေမည်</small>
-                    </div>
-                    <input type="checkbox" id="cfgBgm">
-                </div>
-
-                <div class="form-group">
-                    <label>နောက်ခံတီးလုံး အသံအတိုးအကျယ်: <span id="bgmVolLabel">35%</span></label>
-                    <input type="range" id="cfgBgmVol" min="0" max="100" step="5" value="35" oninput="document.getElementById('bgmVolLabel').innerText = this.value + '%'; previewBgmVolume(this.value);">
                 </div>
 
                 <div class="toggle-item">
@@ -842,6 +873,120 @@
         });
     }
 
+    // IndexedDB Helper for storing uploaded background video blob
+    const DB_NAME = "min_spin_video_db";
+    const STORE_NAME = "videos";
+    let activeVideoObjectUrl = null;
+
+    function openVideoDB() {
+        return new Promise((resolve, reject) => {
+            if (!("indexedDB" in window)) {
+                reject(new Error("IndexedDB not supported"));
+                return;
+            }
+            const req = indexedDB.open(DB_NAME, 1);
+            req.onupgradeneeded = () => {
+                const db = req.result;
+                if (!db.objectStoreNames.contains(STORE_NAME)) {
+                    db.createObjectStore(STORE_NAME);
+                }
+            };
+            req.onsuccess = () => resolve(req.result);
+            req.onerror = () => reject(req.error);
+        });
+    }
+
+    async function saveVideoToDB(blob, fileName) {
+        const db = await openVideoDB();
+        return new Promise((resolve, reject) => {
+            const tx = db.transaction(STORE_NAME, "readwrite");
+            const store = tx.objectStore(STORE_NAME);
+            store.put({ blob, fileName }, "bg_video");
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => reject(tx.error);
+        });
+    }
+
+    async function loadVideoFromDB() {
+        const db = await openVideoDB();
+        return new Promise((resolve, reject) => {
+            const tx = db.transaction(STORE_NAME, "readonly");
+            const store = tx.objectStore(STORE_NAME);
+            const req = store.get("bg_video");
+            req.onsuccess = () => resolve(req.result || null);
+            req.onerror = () => reject(req.error);
+        });
+    }
+
+    async function deleteVideoFromDB() {
+        const db = await openVideoDB();
+        return new Promise((resolve, reject) => {
+            const tx = db.transaction(STORE_NAME, "readwrite");
+            const store = tx.objectStore(STORE_NAME);
+            store.delete("bg_video");
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => reject(tx.error);
+        });
+    }
+
+    function applyVideoToBackground(blob, fileName) {
+        const layer = document.getElementById("videoBgLayer");
+        const videoEl = document.getElementById("bgVideo");
+        const statusEl = document.getElementById("videoStatusText");
+
+        if (activeVideoObjectUrl) {
+            URL.revokeObjectURL(activeVideoObjectUrl);
+            activeVideoObjectUrl = null;
+        }
+
+        if (!blob) {
+            videoEl.removeAttribute("src");
+            videoEl.load();
+            layer.classList.remove("has-video");
+            statusEl.innerText = "နောက်ခံ Video မရွေးရသေးပါ (Default Warm Theme)";
+            return;
+        }
+
+        activeVideoObjectUrl = URL.createObjectURL(blob);
+        videoEl.src = activeVideoObjectUrl;
+        layer.classList.add("has-video");
+        videoEl.play().catch(() => {});
+        statusEl.innerText = `လက်ရှိ Video: ${fileName || "Uploaded Video"}`;
+    }
+
+    async function handleVideoUpload(event) {
+        const file = event.target.files && event.target.files[0];
+        if (!file) return;
+
+        if (!file.type.startsWith("video/")) {
+            alert("ကျေးဇူးပြု၍ Video ဖိုင် (.mp4, .webm စသည်) ကို ရွေးချယ်ပါ။");
+            event.target.value = "";
+            return;
+        }
+
+        if (file.size > 40 * 1024 * 1024) {
+            alert("Video ဖိုင်အရွယ်အစား 40MB ထက် မကျော်စေရန် အကြံပြုပါသည်။");
+        }
+
+        try {
+            await saveVideoToDB(file, file.name);
+            applyVideoToBackground(file, file.name);
+            showToast("နောက်ခံ Video တင်ပြီးပါပြီ");
+        } catch {
+            applyVideoToBackground(file, file.name);
+            showToast("နောက်ခံ Video ထည့်ပြီးပါပြီ");
+        }
+        event.target.value = "";
+    }
+
+    async function clearBackgroundVideo() {
+        try {
+            await deleteVideoFromDB();
+        } catch {}
+        applyVideoToBackground(null, "");
+        showToast("နောက်ခံ Video ဖျက်လိုက်ပါပြီ");
+    }
+
     const orangePalette = ["#FF8C00", "#ea580c", "#1e293b", "#f59e0b", "#059669", "#d97706"];
 
     const defaultConfig = {
@@ -849,8 +994,6 @@
         durationSec: 3.8,
         extraSpins: 6,
         dailyLimit: 0,
-        bgmEnabled: true,
-        bgmVolume: 35,
         soundEnabled: true,
         lockVoucher: true,
         requireVoucher: false,
@@ -871,12 +1014,7 @@
     let spinHistory = JSON.parse(localStorage.getItem("min_spin_history")) || [];
     let usedVouchers = JSON.parse(localStorage.getItem("min_spin_vouchers")) || [];
 
-    // Web Audio API: SFX + Ambient Background Music
     let audioCtx = null;
-    let bgmGainNode = null;
-    let bgmTimer = null;
-    let bgmStep = 0;
-
     function getAudioCtx() {
         if (!audioCtx) {
             const AudioContextClass = window.AudioContext || window.webkitAudioContext;
@@ -886,90 +1024,6 @@
             audioCtx.resume().catch(() => {});
         }
         return audioCtx;
-    }
-
-    function getBgmGainValue() {
-        const vol = Math.max(0, Math.min(100, Number(config.bgmVolume) ?? 35));
-        return (vol / 100) * 0.14;
-    }
-
-    function previewBgmVolume(val) {
-        if (bgmGainNode && audioCtx) {
-            const scaled = (Math.max(0, Math.min(100, Number(val) || 0)) / 100) * 0.14;
-            bgmGainNode.gain.setTargetAtTime(scaled, audioCtx.currentTime, 0.05);
-        }
-    }
-
-    function startBGM() {
-        if (!config.bgmEnabled) return;
-        const ctxAudio = getAudioCtx();
-        if (!ctxAudio) return;
-
-        if (!bgmGainNode) {
-            bgmGainNode = ctxAudio.createGain();
-            bgmGainNode.connect(ctxAudio.destination);
-        }
-        bgmGainNode.gain.setTargetAtTime(getBgmGainValue(), ctxAudio.currentTime, 0.08);
-
-        if (bgmTimer) return;
-
-        // Warm pentatonic/major ambient arpeggio pattern (C4, E4, G4, A4, G4, E4, D4, G3)
-        const melody = [261.63, 329.63, 392.0, 440.0, 392.0, 329.63, 293.66, 196.0];
-        bgmTimer = setInterval(() => {
-            if (!config.bgmEnabled || !audioCtx || audioCtx.state !== "running") return;
-            const freq = melody[bgmStep % melody.length];
-            bgmStep++;
-
-            const now = audioCtx.currentTime;
-            const osc = audioCtx.createOscillator();
-            const noteGain = ctxAudio.createGain();
-            osc.type = "sine";
-            osc.frequency.setValueAtTime(freq, now);
-
-            noteGain.gain.setValueAtTime(0.001, now);
-            noteGain.gain.linearRampToValueAtTime(0.45, now + 0.06);
-            noteGain.gain.exponentialRampToValueAtTime(0.001, now + 0.52);
-
-            osc.connect(noteGain);
-            noteGain.connect(bgmGainNode);
-            osc.start(now);
-            osc.stop(now + 0.55);
-        }, 560);
-    }
-
-    function stopBGM() {
-        if (bgmTimer) {
-            clearInterval(bgmTimer);
-            bgmTimer = null;
-        }
-        if (bgmGainNode && audioCtx) {
-            bgmGainNode.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.05);
-        }
-    }
-
-    function syncBGMState() {
-        const btn = document.getElementById("headerBgmBtn");
-        btn.innerText = config.bgmEnabled ? `♪ BGM: ON (${config.bgmVolume}%)` : "♪ BGM: OFF";
-        if (config.bgmEnabled) {
-            startBGM();
-        } else {
-            stopBGM();
-        }
-    }
-
-    function toggleBGMFromHeader() {
-        config.bgmEnabled = !config.bgmEnabled;
-        localStorage.setItem("min_spin_config", JSON.stringify(config));
-        const cfgCheck = document.getElementById("cfgBgm");
-        if (cfgCheck) cfgCheck.checked = config.bgmEnabled;
-        if (config.bgmEnabled) {
-            getAudioCtx();
-            startBGM();
-        } else {
-            stopBGM();
-        }
-        syncBGMState();
-        showToast(config.bgmEnabled ? "နောက်ခံတီးလုံး ဖွင့်လိုက်ပါပြီ" : "နောက်ခံတီးလုံး ပိတ်လိုက်ပါပြီ");
     }
 
     function playTickSound() {
@@ -1031,7 +1085,6 @@
         document.getElementById("voucherLabel").innerText = config.requireVoucher
             ? "ဘောင်ချာ / အော်ဒါ နံပါတ် (မဖြစ်မနေထည့်ရန်)"
             : "ဘောင်ချာ / အော်ဒါ နံပါတ် (Optional)";
-        syncBGMState();
     }
 
     function populateSettingsForm() {
@@ -1039,10 +1092,6 @@
         document.getElementById("cfgDuration").value = config.durationSec;
         document.getElementById("cfgExtraSpins").value = config.extraSpins;
         document.getElementById("cfgDailyLimit").value = config.dailyLimit || 0;
-        document.getElementById("cfgBgm").checked = !!config.bgmEnabled;
-        const vol = config.bgmVolume ?? 35;
-        document.getElementById("cfgBgmVol").value = vol;
-        document.getElementById("bgmVolLabel").innerText = `${vol}%`;
         document.getElementById("cfgSound").checked = !!config.soundEnabled;
         document.getElementById("cfgLockVoucher").checked = !!config.lockVoucher;
         document.getElementById("cfgRequireVoucher").checked = !!config.requireVoucher;
@@ -1138,8 +1187,6 @@
         }
 
         getAudioCtx();
-        if (config.bgmEnabled) startBGM();
-
         isSpinning = true;
         lastTickSlice = -1;
         document.getElementById("spinBtn").disabled = true;
@@ -1390,8 +1437,6 @@
             durationSec: Math.max(1.5, Math.min(10, parseFloat(document.getElementById("cfgDuration").value) || 3.8)),
             extraSpins: Math.max(2, Math.min(15, parseInt(document.getElementById("cfgExtraSpins").value, 10) || 6)),
             dailyLimit: Math.max(0, Math.min(50, parseInt(document.getElementById("cfgDailyLimit").value, 10) || 0)),
-            bgmEnabled: document.getElementById("cfgBgm").checked,
-            bgmVolume: Math.max(0, Math.min(100, parseInt(document.getElementById("cfgBgmVol").value, 10) || 0)),
             soundEnabled: document.getElementById("cfgSound").checked,
             lockVoucher: document.getElementById("cfgLockVoucher").checked,
             requireVoucher: document.getElementById("cfgRequireVoucher").checked,
@@ -1407,12 +1452,6 @@
         localStorage.setItem("min_spin_config", JSON.stringify(config));
         localStorage.setItem("min_spin_prizes", JSON.stringify(prizes));
         applyConfigToUI();
-        if (config.bgmEnabled) {
-            getAudioCtx();
-            startBGM();
-        } else {
-            stopBGM();
-        }
         drawWheel(currentAngle);
         showToast("ဆက်တင်အားလုံး သိမ်းဆည်းပြီးပါပြီ");
     }
@@ -1473,13 +1512,13 @@
         reader.readAsText(file);
     }
 
-    // Unlock audio on first user gesture if BGM is enabled
-    document.addEventListener("pointerdown", () => {
-        if (config.bgmEnabled) {
-            getAudioCtx();
-            startBGM();
-        }
-    }, { once: true });
+    loadVideoFromDB()
+        .then(rec => {
+            if (rec && rec.blob) {
+                applyVideoToBackground(rec.blob, rec.fileName);
+            }
+        })
+        .catch(() => {});
 
     applyConfigToUI();
     drawWheel(currentAngle);
