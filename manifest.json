@@ -1,9 +1,9 @@
 {
-  "name": "Min print&copy - Game & Win Hub",
-  "short_name": "Min Game",
+  "name": "Min print&copy - Spin & Win Studio",
+  "short_name": "Min Spin",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#fdf8f3",
+  "background_color": "#fdf7f0",
   "theme_color": "#FF8C00",
   "icons": [
     {
